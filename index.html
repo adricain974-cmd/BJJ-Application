@@ -199,6 +199,7 @@ details.uses summary{cursor:pointer;font-weight:600;font-size:15px;min-height:44
 .or{display:flex;align-items:center;gap:12px;color:var(--mute);margin:24px 0 14px;font-size:15px}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .btn.wide{width:100%}
+.glang{display:flex;gap:6px;justify-content:flex-end;margin-bottom:10px}
 .sync{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:15px;color:var(--mute)}
 .sync i{width:10px;height:10px;border-radius:50%;background:#6cc08b;flex:none}
 .sync.off i{background:#e6a04a}.sync.err i{background:var(--red)}
@@ -210,11 +211,120 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS = 'bjj-plan-v2';
 const ID_OK = /^[A-Za-z0-9-]+$/;
-const TYPES = [['Soumission','Soumissions','#d24a36'],['Balayage','Balayages','#6cc08b'],['Passage de garde','Passages de garde','#8fb3e8'],['Prise de dos','Prises de dos','#c79a6b'],['Sortie','Sorties','#e6a04a'],['Transition','Transitions','#a8a49b'],['Projection','Projections','#b48ee0']];
+/* ---------- langue ---------- */
+let lang = (() => { try { const s = localStorage.getItem('bjj-lang'); if (s === 'fr' || s === 'pt') return s; } catch (e) {} return /^pt/i.test(navigator.language || '') ? 'pt' : 'fr'; })();
+document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'fr';
+/* Textes de l'interface : français → portugais du Brésil */
+const PT = {
+  'Position': 'Posição', 'Positions': 'Posições', 'Techniques': 'Técnicas', 'Séquences': 'Sequências', 'Ceinture': 'Faixa', 'Dojo': 'Dojo', 'Navigation': 'Navegação',
+  'En cours': 'Aprendendo', 'À apprendre': 'Para aprender', 'Maîtrisé': 'Dominada', 'à apprendre': 'para aprender',
+  'Gi et no-gi': 'Gi e no-gi', 'Blanche': 'Branca', 'Bleue': 'Azul', 'Violette': 'Roxa', 'Marron': 'Marrom', 'Noire': 'Preta',
+  'Finition': 'Finalização', 'finition': 'finalização', 'Soumission': 'Finalização', 'Retour': 'Voltar',
+  'Modifier la position': 'Editar a posição', 'Filtrer par statut': 'Filtrar por status', 'Ajouter une technique': 'Adicionar uma técnica',
+  'Côté': 'Lado', ' · filtre actif': ' · filtro ativo', 'Passer de l\'autre côté': 'Passar para o outro lado',
+  'Aucune technique depuis ce côté': 'Nenhuma técnica a partir deste lado', ' avec ce filtre': ' com este filtro',
+  'Pour arriver ici': 'Para chegar aqui', 'depuis ': 'a partir de ', 'Statut : {s}. Toucher pour changer': 'Status: {s}. Toque para mudar',
+  'Mon jeu': 'Meu jogo', 'Nouvelle position': 'Nova posição',
+  'Chaque position a deux côtés vus de ta place : dessus ou dessous, attaque ou défense. Les techniques de départ sont des exemples.': 'Cada posição tem dois lados, vistos do seu ponto de vista: por cima ou por baixo, ataque ou defesa. As técnicas iniciais são exemplos.',
+  'Statuts affichés': 'Status exibidos', 'Aucune technique ne correspond.': 'Nenhuma técnica encontrada.', 'Rechercher': 'Buscar', 'Nom, position, note…': 'Nome, posição, nota…',
+  'Tous les chemins vers une soumission, en quatre techniques au plus.': 'Todos os caminhos até uma finalização, em no máximo quatro técnicas.', 'Je pars de': 'Começo em',
+  'Aucun chemin vers une soumission depuis ici. Ajoute des techniques pour relier tes positions.': 'Nenhum caminho até uma finalização a partir daqui. Adicione técnicas para ligar suas posições.',
+  'Ceinture {c}, {s}': 'Faixa {c}, {s}', 'Ma progression': 'Minha evolução', 'Ma ceinture': 'Minha faixa', 'Couleur': 'Cor',
+  'Retirer une barrette': 'Tirar um grau', 'Ajouter une barrette': 'Adicionar um grau', 'Mes techniques': 'Minhas técnicas',
+  'Révision': 'Revisão', 'Cite tes {n} de tête avant de regarder.': 'Diga suas {n} de cabeça antes de olhar.', 'Voir la réponse': 'Ver a resposta', 'Autre position': 'Outra posição',
+  'Ajoute des techniques pour pouvoir réviser.': 'Adicione técnicas para poder revisar.', 'Sauvegarde': 'Backup',
+  'Copie tes données pour les garder ailleurs, ou colle une sauvegarde puis restaure-la.': 'Copie seus dados para guardá-los em outro lugar, ou cole um backup e restaure.',
+  'Données': 'Dados', 'Copier mes données': 'Copiar meus dados', 'Restaurer': 'Restaurar',
+  'Compte': 'Conta', 'Mode local. Les comptes ne sont pas encore activés : la configuration Firebase n\'est pas renseignée.': 'Modo local. As contas ainda não estão ativadas: a configuração do Firebase não foi preenchida.',
+  'Synchronisé : tes données te suivent sur tous tes appareils.': 'Sincronizado: seus dados acompanham você em todos os aparelhos.',
+  'Synchronisation refusée : vérifie les règles Firestore. Tes modifications restent sur cet appareil.': 'Sincronização recusada: verifique as regras do Firestore. Suas alterações ficam neste aparelho.',
+  'Hors ligne : tes modifications sont gardées ici et seront envoyées au retour du réseau.': 'Offline: suas alterações ficam guardadas aqui e serão enviadas quando a conexão voltar.',
+  'Connecté avec': 'Conectado com', 'Confirmer la déconnexion': 'Confirmar saída', 'Se déconnecter': 'Sair',
+  'Mode local : tes données restent sur cet appareil. Connecte-toi pour les retrouver sur tous tes appareils. Ce que tu as noté ici sera ajouté à ton compte.': 'Modo local: seus dados ficam neste aparelho. Entre na sua conta para tê-los em todos os aparelhos. O que você anotou aqui será adicionado à sua conta.',
+  'Se connecter ou créer un compte': 'Entrar ou criar uma conta', 'Adresse e-mail': 'E-mail', 'toi@exemple.fr': 'voce@exemplo.com.br', 'Mot de passe': 'Senha', '(6 caractères minimum)': '(mínimo 6 caracteres)',
+  'Connexion indisponible : vérifie ta connexion internet puis relance l\'appli.': 'Conexão indisponível: verifique sua internet e abra o app de novo.',
+  'Les comptes ne sont pas encore configurés.': 'As contas ainda não estão configuradas.', 'Se connecter': 'Entrar', 'Créer un compte': 'Criar conta', 'Annuler': 'Cancelar', 'Mot de passe oublié ?': 'Esqueceu a senha?',
+  'Carnet de tatami': 'Caderno de tatame', 'Plan de jeu BJJ': 'Plano de jogo BJJ', 'Connecte-toi pour retrouver ton jeu et ton carnet sur tous tes appareils.': 'Entre na sua conta para ter seu jogo e seu caderno em todos os aparelhos.',
+  'ou': 'ou', 'Continuer en local': 'Continuar no modo local',
+  'Tes données restent sur cet appareil. Tu pourras te connecter plus tard depuis l\'onglet Ceinture : ce que tu auras noté sera ajouté à ton compte.': 'Seus dados ficam neste aparelho. Você poderá entrar depois pela aba Faixa: o que tiver anotado será adicionado à sua conta.',
+  'Mon compte': 'Minha conta', 'Tes données de cet appareil seront ajoutées à ton compte.': 'Os dados deste aparelho serão adicionados à sua conta.',
+  'Dans mon jeu': 'No meu jogo', 'Banque de techniques': 'Banco de técnicas', 'Pas encore dans la base.': 'Ainda não está no banco.', 'Touche Ajouter pour la noter quand même.': 'Toque em Adicionar para anotar mesmo assim.', 'Créer « {q} »': 'Criar “{q}”',
+  'Pas dans la banque : crée-la ci-dessous.': 'Não está no banco: crie abaixo.', 'Toutes les positions de la banque sont déjà dans ton jeu.': 'Todas as posições do banco já estão no seu jogo.',
+  '· nouvelle': '· nova', ' · ici': ' · aqui', ' autre position': ' outra posição', ' autres positions': ' outras posições',
+  'Cette semaine': 'Esta semana', 'Semaine dernière': 'Semana passada', 'Il y a {n} semaines': 'Há {n} semanas', 'Aujourd\'hui': 'Hoje', 'Modifier': 'Editar', 'Noter': 'Anotar',
+  'Sensations': 'Sensações', 'Bien fait': 'Fiz bem', 'À travailler': 'Para treinar', 'À venir': 'Em breve', 'Rien de noté': 'Nada anotado', 'Mon carnet': 'Meu caderno',
+  'Semaine précédente': 'Semana anterior', 'Semaine suivante': 'Semana seguinte', 'Revenir à cette semaine': 'Voltar para esta semana', 'Jours affichés': 'Dias exibidos',
+  'Masque les jours où tu ne t\'entraînes jamais. Les notes déjà prises sont conservées.': 'Oculte os dias em que você nunca treina. As anotações já feitas são mantidas.',
+  'Retirer {n}': 'Remover {n}', 'Aucune technique pour l\'instant.': 'Nenhuma técnica por enquanto.',
+  'Finition (soumission)': 'Finalização', ' (nouvelle)': ' (nova)', 'Ouvrir la vidéo': 'Abrir o vídeo', 'Vue au dojo : ': 'Vista no dojo: ', ' et {n} autre': ' e mais {n}', ' et {n} autres': ' e mais {n}',
+  'Technique': 'Técnica', 'Nouvelle technique': 'Nova técnica', 'Chercher un mouvement': 'Buscar um movimento', 'ex. armlock, triangle, toreando…': 'ex.: chave de braço, triângulo, toreando…',
+  'Basée sur : ': 'Baseada em: ', 'Cherche d\'abord dans tes techniques et la banque. Sinon, remplis la fiche pour la créer.': 'Busque primeiro nas suas técnicas e no banco. Se não achar, preencha a ficha para criá-la.',
+  'Nom': 'Nome', 'ex. Raspagem borboleta': 'ex.: Raspagem de borboleta', 'Départ': 'Início', 'Type': 'Tipo', 'Arrivée': 'Chegada', 'Pratique': 'Prática', 'Statut': 'Status',
+  'Détails': 'Detalhes', 'Les étapes, les prises, le placement…': 'Os passos, as pegadas, o posicionamento…', 'Tips': 'Dicas', 'Les petits détails qui la font marcher…': 'Os pequenos detalhes que fazem funcionar…',
+  'Danger': 'Perigo', 'Risques de blessure, ce qu\'il ne faut jamais faire, ce qu\'il faut surveiller chez le partenaire.': 'Riscos de lesão, o que nunca fazer, o que observar no parceiro.',
+  'ex. Appliquer lentement : le coude casse vite.': 'ex.: Aplicar devagar, o cotovelo quebra rápido.', 'Lien vidéo': 'Link do vídeo', '(optionnel)': '(opcional)',
+  'Où est-elle utilisée ? ': 'Onde ela é usada? ',
+  'Coche les autres positions d\'où tu peux la faire. Elle y sera ajoutée et reliée : nom, type, détails, tips et danger restent les mêmes partout. Le statut et l\'arrivée restent propres à chaque position.': 'Marque as outras posições de onde você pode fazê-la. Ela será adicionada e ligada: nome, tipo, detalhes, dicas e perigo ficam iguais em todas. O status e a chegada são próprios de cada posição.',
+  'Enregistrer': 'Salvar', 'Confirmer': 'Confirmar', 'Supprimer': 'Excluir', 'Supprimer la retire seulement de cette position.': 'Excluir a remove só desta posição.',
+  'Techniques du jour': 'Técnicas do dia', 'Ajouter une technique : cherche dans ton jeu et la banque, ou tape un nom libre. Tu peux en ajouter autant que tu veux.': 'Adicionar uma técnica: busque no seu jogo e no banco, ou digite um nome livre. Pode adicionar quantas quiser.',
+  'Ajouter': 'Adicionar', 'Énergie, cardio, état d\'esprit, partenaires…': 'Energia, cardio, cabeça, parceiros…', 'Ce que j\'ai bien fait': 'O que fiz bem', 'Ce qui a marché en sparring…': 'O que funcionou no rola…',
+  'Ce qui a coincé, les questions à poser au prof…': 'O que travou, as perguntas para o professor…', 'Effacer la journée': 'Apagar o dia',
+  'ex. Garde Worm': 'ex.: Guarda Worm', 'Premier côté': 'Primeiro lado', 'Deuxième côté': 'Segundo lado', '(vide si la position n\'a qu\'un côté)': '(vazio se a posição tiver um só lado)', 'Créer la position': 'Criar a posição',
+  'Pour supprimer cette position, retire d\'abord les techniques qui la concernent.': 'Para excluir esta posição, remova antes as técnicas ligadas a ela.',
+  'Ajouter une position': 'Adicionar uma posição', 'Chercher dans la banque': 'Buscar no banco', 'ex. De La Riva, nord-sud…': 'ex.: De La Riva, norte-sul…', 'Créer une position personnalisée': 'Criar uma posição personalizada',
+  'Afficher': 'Exibir', 'Choisis les statuts visibles dans le diagramme, les listes et les séquences.': 'Escolha os status visíveis no diagrama, nas listas e nas sequências.', 'Terminé': 'Pronto', 'Tout afficher': 'Mostrar tudo',
+  'Mémoire du navigateur pleine : fais une sauvegarde.': 'Memória do navegador cheia: faça um backup.', 'Synchronisation refusée : vérifie les règles Firestore.': 'Sincronização recusada: verifique as regras do Firestore.',
+  'Enregistrement en ligne impossible ({c}).': 'Não foi possível salvar online ({c}).', 'Connecté · synchronisation au retour du réseau.': 'Conectado · sincronização quando a conexão voltar.',
+  'Compte prêt : les données de cet appareil y sont enregistrées.': 'Conta pronta: os dados deste aparelho foram salvos nela.', 'Connecté.': 'Conectado.',
+  'Connecté · {n} de cet appareil ajouté à ton compte.': 'Conectado · {n} deste aparelho adicionado à sua conta.', 'Connecté · {n} de cet appareil ajoutés à ton compte.': 'Conectado · {n} deste aparelho adicionados à sua conta.',
+  'Indique ton adresse e-mail.': 'Informe seu e-mail.', 'Indique ton mot de passe.': 'Informe sua senha.', 'Création du compte…': 'Criando a conta…', 'Envoi de l\'e-mail…': 'Enviando o e-mail…', 'Connexion…': 'Entrando…',
+  'E-mail envoyé à {e} : suis le lien pour choisir un nouveau mot de passe.': 'E-mail enviado para {e}: siga o link para escolher uma nova senha.', 'Récupération de tes données…': 'Recuperando seus dados…', 'Erreur : {c}.': 'Erro: {c}.',
+  'Adresse e-mail invalide.': 'E-mail inválido.', 'E-mail ou mot de passe incorrect.': 'E-mail ou senha incorretos.', 'Un compte existe déjà avec cette adresse : connecte-toi.': 'Já existe uma conta com este e-mail: entre nela.',
+  'Mot de passe trop court : 6 caractères minimum.': 'Senha curta demais: mínimo 6 caracteres.', 'Trop de tentatives : réessaie dans quelques minutes.': 'Tentativas demais: tente de novo em alguns minutos.',
+  'Pas de connexion internet.': 'Sem conexão com a internet.', 'La connexion par e-mail n\'est pas activée dans Firebase.': 'O login por e-mail não está ativado no Firebase.',
+  'Envoi des dernières modifications…': 'Enviando as últimas alterações…', 'Des modifications ne sont pas encore envoyées : reconnecte-toi à internet avant de te déconnecter.': 'Algumas alterações ainda não foram enviadas: conecte-se à internet antes de sair.',
+  'Déconnecté.': 'Você saiu.', '{m} : {s}': '{m}: {s}', 'Technique supprimée.': 'Técnica excluída.', 'Position supprimée.': 'Posição excluída.', 'Garde au moins un jour.': 'Mantenha pelo menos um dia.',
+  'Position ajoutée.': 'Posição adicionada.', 'Journée effacée.': 'Dia apagado.', '6 degrés au maximum.': 'No máximo 6 graus.', '4 barrettes au maximum (6 degrés pour la noire).': 'No máximo 4 graus (6 para a preta).',
+  'Données copiées.': 'Dados copiados.', 'Sélectionne le texte et copie-le à la main.': 'Selecione o texto e copie manualmente.', 'Sauvegarde restaurée.': 'Backup restaurado.', 'Texte invalide : colle une sauvegarde copiée ici.': 'Texto inválido: cole aqui um backup copiado.',
+  'L\'arrivée doit être différente du départ.': 'A chegada deve ser diferente do início.', '{m} existe déjà depuis {p}.': '{m} já existe a partir de {p}.',
+  'Technique enregistrée': 'Técnica salva', 'Technique ajoutée': 'Técnica adicionada', ' reliée': ' ligada', ' reliées': ' ligadas', ' · retirée de {n}': ' · removida de {n}',
+  'Journée enregistrée.': 'Dia salvo.', 'Des techniques utilisent le deuxième côté : garde-le.': 'Há técnicas usando o segundo lado: mantenha-o.', 'Cette position existe déjà.': 'Esta posição já existe.',
+  'Langue': 'Idioma', 'Changer la langue recharge l\'appli. Tes données ne changent pas.': 'Mudar o idioma recarrega o app. Seus dados não mudam.',
+  'Lecture seule : tes modifications ne sont pas enregistrées.': 'Somente leitura: suas alterações não são salvas.'
+};
+/* Noms des positions, côtés, types et techniques de départ (gardés en français dans les données) */
+const NM = {
+  'Debout': 'Em pé', 'Garde fermée': 'Guarda fechada', 'Garde ouverte': 'Guarda aberta', 'Garde papillon': 'Guarda borboleta', 'Demi-garde': 'Meia-guarda', 'Demi-garde profonde': 'Meia-guarda profunda',
+  'Garde Z (knee shield)': 'Guarda Z (knee shield)', 'Garde De La Riva': 'Guarda De La Riva', 'De La Riva inversée': 'De La Riva invertida', 'Garde araignée': 'Guarda aranha', 'Garde lasso': 'Guarda laço',
+  'Garde col-manche': 'Guarda gola e manga', 'Garde X': 'Guarda X', 'Garde 50/50': 'Guarda 50/50', 'Contrôle latéral': 'Cem quilos', 'Nord-sud': 'Norte-sul', 'Genou sur le ventre': 'Joelho na barriga',
+  'Crucifix': 'Crucifixo', 'Contrôle du dos': 'Pegada nas costas', 'Tortue': 'Tartaruga',
+  'Dessus': 'Por cima', 'Dessous': 'Por baixo', 'Attaque': 'Ataque', 'Défense': 'Defesa',
+  'Soumission': 'Finalização', 'Balayage': 'Raspagem', 'Passage de garde': 'Passagem de guarda', 'Prise de dos': 'Tomada de costas', 'Sortie': 'Saída', 'Transition': 'Transição', 'Projection': 'Queda',
+  'Soumissions': 'Finalizações', 'Balayages': 'Raspagens', 'Passages de garde': 'Passagens de guarda', 'Prises de dos': 'Tomadas de costas', 'Sorties': 'Saídas', 'Transitions': 'Transições', 'Projections': 'Quedas',
+  'Armlock': 'Chave de braço', 'Triangle': 'Triângulo', 'Guillotine': 'Guilhotina', 'Étranglement arrière': 'Mata-leão', 'Étranglement croisé': 'Estrangulamento cruzado', 'Arc et flèche': 'Arco e flecha',
+  'Ezekiel': 'Ezequiel', 'Darce': 'D\'arce', 'Arm triangle': 'Katagatame', 'Baseball bat choke': 'Taco de beisebol', 'Clé de cheville droite': 'Chave de pé reta', 'Heel hook': 'Chave de calcanhar',
+  'Kneebar': 'Chave de joelho', 'Clé de poignet': 'Chave de punho',
+  'Balayage ciseaux': 'Raspagem de tesoura', 'Hip bump': 'Raspagem de quadril', 'Balayage pendule': 'Raspagem de pêndulo', 'Balayage papillon': 'Raspagem de borboleta', 'Balayage tripode': 'Raspagem tripé',
+  'Balayage X': 'Raspagem da guarda X', 'Balayage De La Riva': 'Raspagem De La Riva', 'Waiter sweep': 'Raspagem do garçom', 'Balayage lasso': 'Raspagem da guarda laço', 'Balayage araignée': 'Raspagem da guarda aranha',
+  'Balayage col-manche': 'Raspagem gola e manga', 'Prise de dos depuis la tortue': 'Pegar as costas da tartaruga', 'Prise de dos depuis la montada': 'Pegar as costas da montada',
+  'Knee cut': 'Joelho cortando', 'Stack pass': 'Passagem empilhando', 'Ouverture de garde debout': 'Abertura de guarda em pé', 'Ouverture de garde à genoux': 'Abertura de guarda de joelhos',
+  'Monter en montada': 'Subir para a montada', 'Passage en nord-sud': 'Transição para norte-sul', 'Passage en kesa gatame': 'Transição para kesa gatame', 'Tirer la garde': 'Puxar para a guarda',
+  'Relevé technique': 'Levantada técnica', 'Entrée en crucifix': 'Entrada no crucifixo', 'Upa (pont)': 'Upa (ponte)', 'Sortie coude-genou': 'Saída cotovelo-joelho', 'Récupération de garde': 'Reposição de guarda',
+  'Sortie de dos': 'Saída das costas', 'Double leg': 'Baiana (double leg)',
+  'Exemple : remplace-le par ta version vue en cours.': 'Exemplo: substitua pela versão que você viu na aula.'
+};
+/* Pluriels portugais : mot français → [singulier, pluriel] */
+const PW = {position: ['posição', 'posições'], technique: ['técnica', 'técnicas'], option: ['opção', 'opções'], finition: ['finalização', 'finalizações'], soumission: ['finalização', 'finalizações'],
+  'entraînement': ['treino', 'treinos'], barrette: ['grau', 'graus'], 'élément': ['item', 'itens']};
+const tr = (s, v) => { let r = lang === 'pt' && PT[s] != null ? PT[s] : s; if (v) for (const k in v) r = r.split('{' + k + '}').join(v[k]); return r; };
+const tn = s => lang === 'pt' && NM[s] != null ? NM[s] : s;
+const nm = tn;
+const pl = (n, w) => lang === 'pt' && PW[w] ? n + ' ' + PW[w][n === 1 ? 0 : 1] : n + ' ' + w + (n > 1 ? 's' : '');
+const TYPES = [['Soumission','Soumissions','#d24a36'],['Balayage','Balayages','#6cc08b'],['Passage de garde','Passages de garde','#8fb3e8'],['Prise de dos','Prises de dos','#c79a6b'],['Sortie','Sorties','#e6a04a'],['Transition','Transitions','#a8a49b'],['Projection','Projections','#b48ee0']].map(t => [t[0], nm(t[1]), t[2]]);
 const tinfo = t => TYPES.find(x => x[0] === t) || [t, t, '#a8a49b'];
-const STATUS = {learning: 'En cours', want: 'À apprendre', known: 'Maîtrisé'};
+const STATUS = {learning: tr('En cours'), want: tr('À apprendre'), known: tr('Maîtrisé')};
 const NEXT = {want: 'learning', learning: 'known', known: 'want'};
-const BELTS = {blanche: ['#ece6d9', 'Blanche'], bleue: ['#2f62b8', 'Bleue'], violette: ['#4b2a78', 'Violette'], marron: ['#6e4426', 'Marron'], noire: ['#0d0e10', 'Noire']};
+const BELTS = {blanche: ['#ece6d9', tr('Blanche')], bleue: ['#2f62b8', tr('Bleue')], violette: ['#4b2a78', tr('Violette')], marron: ['#6e4426', tr('Marron')], noire: ['#0d0e10', tr('Noire')]};
 
 const S = (a, b) => b === undefined ? [a] : [a, b];
 const DEFAULT = {v: 2, belt: {color: 'blanche', stripes: 0}, dojo: {days: [true, true, true, true, true, true, true]}, journal: {},
@@ -310,13 +420,13 @@ const MOVE_BANK = [
 ['Ippon seoi nage','Projection','gi',['debout:0'],'cote:0',''],
 ['Ko uchi gari','Projection','gi',['debout:0'],'garde-fermee:0','petit fauchage intérieur'],
 ['Sumi gaeshi','Projection','gi',['debout:0'],'montada:0','']];
-const GI = {both: 'Gi et no-gi', gi: 'Gi', nogi: 'No-gi'};
+const GI = {both: tr('Gi et no-gi'), gi: 'Gi', nogi: 'No-gi'};
 const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 const bankPos = id => { const b = POS_BANK.find(x => x[0] === id); return b ? {id: b[0], nom: b[1], sides: b.slice(2)} : null; };
 const PX = id => P(id) || bankPos(id);
-const refLabel = r => { if (r === 'fin') return 'Finition'; const p = PX(r.split(':')[0]); return p ? p.nom + (p.sides.length > 1 ? ' · ' + (p.sides[rs(r)] || p.sides[0]) : '') : '?'; };
+const refLabel = r => { if (r === 'fin') return tr('Finition'); const p = PX(r.split(':')[0]); return p ? nm(p.nom) + (p.sides.length > 1 ? ' · ' + nm(p.sides[rs(r)] || p.sides[0]) : '') : '?'; };
 function ensurePos(r) { const id = String(r).split(':')[0]; if (r === 'fin' || P(id)) return; const b = bankPos(id); if (b) data.positions.push(b); }
-const giTag = m => (m.gi === 'gi' ? '<span class="gtag">Gi</span>' : m.gi === 'nogi' ? '<span class="gtag">No-gi</span>' : '') + (m.danger ? '<span class="gtag d">Danger</span>' : '');
+const giTag = m => (m.gi === 'gi' ? '<span class="gtag">Gi</span>' : m.gi === 'nogi' ? '<span class="gtag">No-gi</span>' : '') + (m.danger ? '<span class="gtag d">' + tr('Danger') + '</span>' : '');
 let data = JSON.parse(JSON.stringify(DEFAULT));
 let view = 'home', pid = null, side = 0, sheet = null, delArm = null, query = '', seqStart = null;
 let revRef = null, revShow = false, lastRev = null, toastT = null, wireObs = null, keepScroll = false;
@@ -329,11 +439,10 @@ let weekOff = 0;
 const P = id => data.positions.find(p => p.id === id);
 const rp = r => P(String(r).split(':')[0]);
 const rs = r => +String(r).split(':')[1] || 0;
-const sideLabel = r => { const p = rp(r); return p ? (p.sides[rs(r)] || p.sides[0]) : ''; };
-const refName = r => r === 'fin' ? 'Finition' : (rp(r)?.nom || '?');
-const refFull = r => r === 'fin' ? 'Finition' : refName(r) + (rp(r)?.sides.length > 1 ? ' · ' + sideLabel(r) : '');
+const sideLabel = r => { const p = rp(r); return p ? nm(p.sides[rs(r)] || p.sides[0]) : ''; };
+const refName = r => r === 'fin' ? tr('Finition') : nm(rp(r)?.nom || '?');
+const refFull = r => r === 'fin' ? tr('Finition') : refName(r) + (rp(r)?.sides.length > 1 ? ' · ' + sideLabel(r) : '');
 const vis = m => show[m.status];
-const pl = (n, w) => n + ' ' + w + (n > 1 ? 's' : '');
 const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 const allRefs = () => data.positions.flatMap(p => p.sides.map((_, i) => p.id + ':' + i));
 
@@ -355,8 +464,8 @@ const stIcon = st => st === 'want' ? '<svg viewBox="0 0 26 26" fill="none" strok
 
 function hubSvg(p, s, mini) {
   const C = '#f2ede3', D = '#1c1d20';
-  if (p.sides.length < 2) return `<svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="62" fill="${C}"/>${mini ? '' : `<text x="66" y="71" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="14" letter-spacing="2" fill="${D}">${esc(p.sides[0].toUpperCase().slice(0, 12))}</text>`}</svg>`;
-  const top = s === 0, lab = (t, y, on) => mini ? '' : `<text x="66" y="${y}" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="13" letter-spacing="2" fill="${on ? D : C}">${esc(t.toUpperCase().slice(0, 11))}</text>`;
+  if (p.sides.length < 2) return `<svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="62" fill="${C}"/>${mini ? '' : `<text x="66" y="71" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="14" letter-spacing="2" fill="${D}">${esc(nm(p.sides[0]).toUpperCase().slice(0, 12))}</text>`}</svg>`;
+  const top = s === 0, lab = (t, y, on) => mini ? '' : `<text x="66" y="${y}" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="13" letter-spacing="2" fill="${on ? D : C}">${esc(nm(t).toUpperCase().slice(0, 11))}</text>`;
   return `<svg viewBox="0 0 132 132"><path d="M4 66a62 62 0 0 1 124 0z" fill="${top ? C : D}"/><path d="M4 66a62 62 0 0 0 124 0z" fill="${top ? D : C}"/><circle cx="66" cy="66" r="62" fill="none" stroke="${C}" stroke-width="3"/>${lab(p.sides[0], 44, top)}${lab(p.sides[1], 98, !top)}</svg>`;
 }
 
@@ -390,7 +499,7 @@ const dirtyYears = new Set();
 function save(year) {
   if (year) dirtyYears.add(year);
   try { localStorage.setItem(mode === 'account' && curUid ? LS + ':' + curUid : LS, JSON.stringify(data)); }
-  catch (_) { toast('Mémoire du navigateur pleine : fais une sauvegarde.'); }
+  catch (_) { toast(tr('Mémoire du navigateur pleine : fais une sauvegarde.')); }
   if (mode !== 'account' || !curUid) return;
   lsSet(PEND + curUid, '1');
   if (docRef) { dirty = true; clearTimeout(saveT); saveT = setTimeout(flush, 700); }
@@ -416,8 +525,8 @@ async function flush() {
   catch (e) {
     const c = String(e?.code || 'unavailable').replace('_', '-');
     if (c === 'unavailable' || c === 'resource-exhausted' || c === 'deadline-exceeded') { dirty = true; retry = true; setTimeout(flush, 3000 + Math.random() * 2000); }
-    else if (c === 'permission-denied' || c === 'unauthenticated') { docRef = null; syncState = 'error'; toast('Synchronisation refusée : vérifie les règles Firestore.'); }
-    else toast('Enregistrement en ligne impossible (' + c + ').');
+    else if (c === 'permission-denied' || c === 'unauthenticated') { docRef = null; syncState = 'error'; toast(tr('Synchronisation refusée : vérifie les règles Firestore.')); }
+    else toast(tr('Enregistrement en ligne impossible ({c}).', {c}));
   }
   saving = false;
   if (dirty && docRef && !retry) flush();
@@ -490,12 +599,12 @@ async function connect(user) {
     if (fromLocal) lsSet(PEND + uid, '1'); else if (cache) data = cache;
     docRef = null; jColl = null; syncState = 'offline'; writeCache();
     connecting = false; render();
-    if (fromLocal) toast('Connecté · synchronisation au retour du réseau.');
+    if (fromLocal) toast(tr('Connecté · synchronisation au retour du réseau.'));
     return;
   }
   if (fromLocal) {
-    if (!remote) { push = true; msg = 'Compte prêt : les données de cet appareil y sont enregistrées.'; }
-    else { const [m, n] = merge(remote, data); data = m; push = n > 0; msg = n ? 'Connecté · ' + pl(n, 'élément') + ' de cet appareil ajouté' + (n > 1 ? 's' : '') + ' à ton compte.' : 'Connecté.'; }
+    if (!remote) { push = true; msg = tr('Compte prêt : les données de cet appareil y sont enregistrées.'); }
+    else { const [m, n] = merge(remote, data); data = m; push = n > 0; msg = n ? tr(n > 1 ? 'Connecté · {n} de cet appareil ajoutés à ton compte.' : 'Connecté · {n} de cet appareil ajouté à ton compte.', {n: pl(n, 'élément')}) : tr('Connecté.'); }
   } else if (pending && cache) { data = remote ? merge(cache, remote)[0] : cache; push = true; }
   else if (remote) data = remote;
   else { data = cache || data; push = true; }
@@ -514,50 +623,50 @@ async function refresh() {
   } catch (_) {}
 }
 const AUTH_ERR = {
-  'auth/invalid-email': 'Adresse e-mail invalide.',
-  'auth/missing-email': 'Indique ton adresse e-mail.',
-  'auth/missing-password': 'Indique ton mot de passe.',
-  'auth/user-not-found': 'E-mail ou mot de passe incorrect.',
-  'auth/wrong-password': 'E-mail ou mot de passe incorrect.',
-  'auth/invalid-credential': 'E-mail ou mot de passe incorrect.',
-  'auth/invalid-login-credentials': 'E-mail ou mot de passe incorrect.',
-  'auth/email-already-in-use': 'Un compte existe déjà avec cette adresse : connecte-toi.',
-  'auth/weak-password': 'Mot de passe trop court : 6 caractères minimum.',
-  'auth/too-many-requests': 'Trop de tentatives : réessaie dans quelques minutes.',
-  'auth/network-request-failed': 'Pas de connexion internet.',
-  'auth/operation-not-allowed': 'La connexion par e-mail n\'est pas activée dans Firebase.'
+  'auth/invalid-email': tr('Adresse e-mail invalide.'),
+  'auth/missing-email': tr('Indique ton adresse e-mail.'),
+  'auth/missing-password': tr('Indique ton mot de passe.'),
+  'auth/user-not-found': tr('E-mail ou mot de passe incorrect.'),
+  'auth/wrong-password': tr('E-mail ou mot de passe incorrect.'),
+  'auth/invalid-credential': tr('E-mail ou mot de passe incorrect.'),
+  'auth/invalid-login-credentials': tr('E-mail ou mot de passe incorrect.'),
+  'auth/email-already-in-use': tr('Un compte existe déjà avec cette adresse : connecte-toi.'),
+  'auth/weak-password': tr('Mot de passe trop court : 6 caractères minimum.'),
+  'auth/too-many-requests': tr('Trop de tentatives : réessaie dans quelques minutes.'),
+  'auth/network-request-failed': tr('Pas de connexion internet.'),
+  'auth/operation-not-allowed': tr('La connexion par e-mail n\'est pas activée dans Firebase.')
 };
 async function doAuth(kind) {
   const em = ($('#ae')?.value || '').trim(), pw = $('#ap')?.value || '';
   const say = (t, err) => { const m = $('#amsg'); if (m) { m.textContent = t; m.classList.toggle('err', !!err); } };
   const lock = on => document.querySelectorAll('.authf button').forEach(b => b.disabled = on);
-  if (!auth) { say(FB_ON ? 'Connexion indisponible : vérifie ta connexion internet puis relance l\'appli.' : 'Les comptes ne sont pas encore configurés.', true); return; }
-  if (!em) { say('Indique ton adresse e-mail.', true); $('#ae')?.focus(); return; }
-  if (kind !== 'reset' && !pw) { say('Indique ton mot de passe.', true); $('#ap')?.focus(); return; }
+  if (!auth) { say(tr(FB_ON ? 'Connexion indisponible : vérifie ta connexion internet puis relance l\'appli.' : 'Les comptes ne sont pas encore configurés.'), true); return; }
+  if (!em) { say(tr('Indique ton adresse e-mail.'), true); $('#ae')?.focus(); return; }
+  if (kind !== 'reset' && !pw) { say(tr('Indique ton mot de passe.'), true); $('#ap')?.focus(); return; }
   if (authBusy) return;
   authBusy = true; lock(true);
-  say(kind === 'signup' ? 'Création du compte…' : kind === 'reset' ? 'Envoi de l\'e-mail…' : 'Connexion…');
+  say(tr(kind === 'signup' ? 'Création du compte…' : kind === 'reset' ? 'Envoi de l\'e-mail…' : 'Connexion…'));
   let ok = false;
   try {
     if (kind === 'signup') await auth.createUserWithEmailAndPassword(em, pw);
     else if (kind === 'login') await auth.signInWithEmailAndPassword(em, pw);
-    else { await auth.sendPasswordResetEmail(em); say('E-mail envoyé à ' + em + ' : suis le lien pour choisir un nouveau mot de passe.'); }
+    else { await auth.sendPasswordResetEmail(em); say(tr('E-mail envoyé à {e} : suis le lien pour choisir un nouveau mot de passe.', {e: em})); }
     ok = kind !== 'reset';
-    if (ok) say('Récupération de tes données…');
-  } catch (e) { say(AUTH_ERR[e?.code] || 'Erreur : ' + (e?.code || e?.message || 'inconnue') + '.', true); }
+    if (ok) say(tr('Récupération de tes données…'));
+  } catch (e) { say(AUTH_ERR[e?.code] || tr('Erreur : {c}.', {c: e?.code || e?.message || '?'}), true); }
   if (!ok) { authBusy = false; lock(false); }
 }
 async function logout() {
   if (docRef && (dirty || saving)) {
-    clearTimeout(saveT); toast('Envoi des dernières modifications…');
+    clearTimeout(saveT); toast(tr('Envoi des dernières modifications…'));
     const end = Date.now() + 6000;
     while (docRef && (dirty || saving) && Date.now() < end) { if (!saving) flush(); await new Promise(r => setTimeout(r, 300)); }
   }
-  if (curUid && lsGet(PEND + curUid)) { toast('Des modifications ne sont pas encore envoyées : reconnecte-toi à internet avant de te déconnecter.'); return; }
+  if (curUid && lsGet(PEND + curUid)) { toast(tr('Des modifications ne sont pas encore envoyées : reconnecte-toi à internet avant de te déconnecter.')); return; }
   lsSet(LS + ':' + curUid, null); lsSet('bjj-uid', null); lsSet('bjj-mode', null);
   mode = null; curUid = null; docRef = null; jColl = null; syncState = 'ok';
   try { await auth?.signOut(); } catch (_) {}
-  data = readData(LS) || fresh(); gate = true; sheet = null; render(); toast('Déconnecté.');
+  data = readData(LS) || fresh(); gate = true; sheet = null; render(); toast(tr('Déconnecté.'));
 }
 let toastMsg = '', toastUntil = 0;
 function toast(m) {
@@ -569,8 +678,8 @@ function toast(m) {
 
 /* ---------- pieces ---------- */
 function row(m, mode) {
-  const sub = mode === 'in' ? 'depuis ' + refFull(m.from) : mode === 'full' ? refFull(m.from) + ' → ' + refFull(m.to) : '→ ' + refFull(m.to);
-  return `<div class="row"><button class="rmain" data-act="move" data-id="${esc(m.id)}"><b>${esc(m.nom)}${giTag(m)}</b><span>${esc(sub)}</span></button><button class="stb" data-act="cycle" data-id="${esc(m.id)}" aria-label="Statut : ${STATUS[m.status]}. Toucher pour changer">${stIcon(m.status)}${m.status === 'want' ? '<span>À apprendre</span>' : ''}</button></div>`;
+  const sub = mode === 'in' ? tr('depuis ') + refFull(m.from) : mode === 'full' ? refFull(m.from) + ' → ' + refFull(m.to) : '→ ' + refFull(m.to);
+  return `<div class="row"><button class="rmain" data-act="move" data-id="${esc(m.id)}"><b>${esc(nm(m.nom))}${giTag(m)}</b><span>${esc(sub)}</span></button><button class="stb" data-act="cycle" data-id="${esc(m.id)}" aria-label="${tr('Statut : {s}. Toucher pour changer', {s: STATUS[m.status]})}">${stIcon(m.status)}${m.status === 'want' ? '<span>' + STATUS.want + '</span>' : ''}</button></div>`;
 }
 function sections(list, mode, prefix) {
   const groups = [...TYPES.map(t => t[0]), ...new Set(list.map(m => m.type).filter(t => !TYPES.some(x => x[0] === t)))];
@@ -581,7 +690,7 @@ function sections(list, mode, prefix) {
   }).join('');
 }
 function bar(title, actions) {
-  return `<header class="bar"><div><button class="ib" data-act="back" aria-label="Retour">${IC.back}</button><span class="bt">${esc(title)}</span>${actions ? `<div class="pill">${actions}</div>` : ''}</div></header>`;
+  return `<header class="bar"><div><button class="ib" data-act="back" aria-label="${tr('Retour')}">${IC.back}</button><span class="bt">${esc(title)}</span>${actions ? `<div class="pill">${actions}</div>` : ''}</div></header>`;
 }
 
 /* ---------- views ---------- */
@@ -591,43 +700,43 @@ function vPos() {
   const ways = outs.filter(m => m.to !== 'fin'), fins = outs.filter(m => m.to === 'fin');
   const inc = data.moves.filter(m => m.to === ref && m.from !== ref && vis(m));
   const hidden = Object.values(show).some(v => !v);
-  const dest = m => `<div class="dest st-${m.status}" data-w="${esc(m.id)}"><button class="dname" data-act="move" data-id="${esc(m.id)}">${esc(m.nom)}</button>${m.status === 'want' ? '<i class="wl">à apprendre</i>' : ''}<button class="dcard" data-act="goto" data-id="${esc(m.to)}"><b>${esc(refName(m.to))}</b>${rp(m.to)?.sides.length > 1 ? `<span>${esc(sideLabel(m.to))}</span>` : ''}</button></div>`;
-  return bar(p.nom, `<button class="ib" data-act="editpos" aria-label="Modifier la position">${IC.edit}</button><button class="ib" data-act="filter" aria-label="Filtrer par statut">${IC.filter}</button><button class="ib" data-act="newmove" aria-label="Ajouter une technique">${IC.plus}</button>`) +
-  `<main class="page"><p class="eyebrow">Position</p><h1 class="ser">${esc(p.nom)}</h1>
-  ${p.sides.length > 1 ? `<div class="seg" role="group" aria-label="Côté">${p.sides.map((l, i) => `<button aria-pressed="${i === side}" data-act="side" data-id="${i}">${i === side ? IC.check : ''}${esc(l)}</button>`).join('')}</div>` : ''}
-  <p class="count">${pl(ways.length, 'option')} · ${pl(fins.length, 'finition')}${hidden ? ' · filtre actif' : ''}</p>
+  const dest = m => `<div class="dest st-${m.status}" data-w="${esc(m.id)}"><button class="dname" data-act="move" data-id="${esc(m.id)}">${esc(nm(m.nom))}</button>${m.status === 'want' ? '<i class="wl">' + tr('à apprendre') + '</i>' : ''}<button class="dcard" data-act="goto" data-id="${esc(m.to)}"><b>${esc(refName(m.to))}</b>${rp(m.to)?.sides.length > 1 ? `<span>${esc(sideLabel(m.to))}</span>` : ''}</button></div>`;
+  return bar(nm(p.nom), `<button class="ib" data-act="editpos" aria-label="${tr('Modifier la position')}">${IC.edit}</button><button class="ib" data-act="filter" aria-label="${tr('Filtrer par statut')}">${IC.filter}</button><button class="ib" data-act="newmove" aria-label="${tr('Ajouter une technique')}">${IC.plus}</button>`) +
+  `<main class="page"><p class="eyebrow">${tr('Position')}</p><h1 class="ser">${esc(nm(p.nom))}</h1>
+  ${p.sides.length > 1 ? `<div class="seg" role="group" aria-label="${tr('Côté')}">${p.sides.map((l, i) => `<button aria-pressed="${i === side}" data-act="side" data-id="${i}">${i === side ? IC.check : ''}${esc(nm(l))}</button>`).join('')}</div>` : ''}
+  <p class="count">${pl(ways.length, 'option')} · ${pl(fins.length, 'finition')}${hidden ? tr(' · filtre actif') : ''}</p>
   ${outs.length ? `<div class="dia" id="dia"><svg class="wires" id="wires" aria-hidden="true"></svg>
-    <div class="hubrow"><span></span><button class="hub" id="hub" data-act="flip" aria-label="${p.sides.length > 1 ? 'Passer de l\'autre côté' : esc(p.nom)}">${hubSvg(p, side)}</button><div class="fin">${fins.length ? `<button class="finb" id="finb" data-act="tofin"><i>finition</i><b>${pl(fins.length, 'soumission')}</b></button>` : ''}</div></div>
+    <div class="hubrow"><span></span><button class="hub" id="hub" data-act="flip" aria-label="${p.sides.length > 1 ? tr('Passer de l\'autre côté') : esc(nm(p.nom))}">${hubSvg(p, side)}</button><div class="fin">${fins.length ? `<button class="finb" id="finb" data-act="tofin"><i>${tr('finition')}</i><b>${pl(fins.length, 'soumission')}</b></button>` : ''}</div></div>
     ${ways.length ? `<div class="dests">${ways.map(dest).join('')}</div>` : ''}</div>
-  <div class="legend"><span><svg viewBox="0 0 44 6"><path d="M0 3h44" stroke="#8fb3e8" stroke-width="3"/></svg>En cours</span><span><svg viewBox="0 0 44 6"><path d="M0 3h44" stroke="#8fb3e8" stroke-width="3" stroke-dasharray="8 6"/></svg>À apprendre</span><span><svg viewBox="0 0 44 6"><path d="M0 3h44" stroke="#f2ede3" stroke-width="3"/></svg>Maîtrisé</span></div>`
-  : `<div class="empty" style="margin-top:24px">Aucune technique depuis ce côté${hidden ? ' avec ce filtre' : ''}.<br><button class="linkb" data-act="newmove">Ajouter une technique</button></div>`}
+  <div class="legend"><span><svg viewBox="0 0 44 6"><path d="M0 3h44" stroke="#8fb3e8" stroke-width="3"/></svg>${STATUS.learning}</span><span><svg viewBox="0 0 44 6"><path d="M0 3h44" stroke="#8fb3e8" stroke-width="3" stroke-dasharray="8 6"/></svg>${STATUS.want}</span><span><svg viewBox="0 0 44 6"><path d="M0 3h44" stroke="#f2ede3" stroke-width="3"/></svg>${STATUS.known}</span></div>`
+  : `<div class="empty" style="margin-top:24px">${tr('Aucune technique depuis ce côté')}${hidden ? tr(' avec ce filtre') : ''}.<br><button class="linkb" data-act="newmove">${tr('Ajouter une technique')}</button></div>`}
   ${sections(outs, 'out', 'sec')}
-  ${inc.length ? `<section class="sec"><div class="sech"><h2 class="ser">Pour arriver ici</h2><span>${pl(inc.length, 'technique')}</span></div><div class="rule" style="background:var(--line)"></div>${inc.map(m => row(m, 'in')).join('')}</section>` : ''}
+  ${inc.length ? `<section class="sec"><div class="sech"><h2 class="ser">${tr('Pour arriver ici')}</h2><span>${pl(inc.length, 'technique')}</span></div><div class="rule" style="background:var(--line)"></div>${inc.map(m => row(m, 'in')).join('')}</section>` : ''}
   </main>`;
 }
 
 function vHome() {
-  return `<main class="page"><div class="hhead"><div><p class="eyebrow">Mon jeu</p><h1 class="ser">Positions</h1></div><button class="ib" data-act="newpos" aria-label="Nouvelle position">${IC.plus}</button></div>
+  return `<main class="page"><div class="hhead"><div><p class="eyebrow">${tr('Mon jeu')}</p><h1 class="ser">${tr('Positions')}</h1></div><button class="ib" data-act="newpos" aria-label="${tr('Nouvelle position')}">${IC.plus}</button></div>
   <p class="count">${pl(data.positions.length, 'position')} · ${pl(data.moves.length, 'technique')}</p>
-  <div class="plist">${data.positions.map(p => `<div class="pcard"><div class="pch">${hubSvg(p, 1, true)}<h2 class="ser">${esc(p.nom)}</h2></div><div class="pcs">${p.sides.map((l, i) => {
+  <div class="plist">${data.positions.map(p => `<div class="pcard"><div class="pch">${hubSvg(p, 1, true)}<h2 class="ser">${esc(nm(p.nom))}</h2></div><div class="pcs">${p.sides.map((l, i) => {
     const n = data.moves.filter(m => m.from === p.id + ':' + i && vis(m)).length;
-    return `<button data-act="goto" data-id="${esc(p.id + ':' + i)}"><span>${esc(l)}</span><b>${n}</b></button>`;
+    return `<button data-act="goto" data-id="${esc(p.id + ':' + i)}"><span>${esc(nm(l))}</span><b>${n}</b></button>`;
   }).join('')}</div></div>`).join('')}</div>
-  <p class="note">Chaque position a deux côtés vus de ta place : dessus ou dessous, attaque ou défense. Les techniques de départ sont des exemples.</p></main>`;
+  <p class="note">${tr('Chaque position a deux côtés vus de ta place : dessus ou dessous, attaque ou défense. Les techniques de départ sont des exemples.')}</p></main>`;
 }
 
 function chips() {
-  return `<div class="chips" role="group" aria-label="Statuts affichés">${Object.keys(STATUS).map(k => `<button class="chip" aria-pressed="${show[k]}" data-act="toggle" data-id="${k}">${stIcon(k)}${STATUS[k]}</button>`).join('')}</div>`;
+  return `<div class="chips" role="group" aria-label="${tr('Statuts affichés')}">${Object.keys(STATUS).map(k => `<button class="chip" aria-pressed="${show[k]}" data-act="toggle" data-id="${k}">${stIcon(k)}${STATUS[k]}</button>`).join('')}</div>`;
 }
 function movesList() {
   const q = query.trim().toLowerCase();
-  const list = data.moves.filter(m => vis(m) && (!q || (m.nom + ' ' + refFull(m.from) + ' ' + refFull(m.to) + ' ' + m.details + ' ' + m.tips + ' ' + m.danger).toLowerCase().includes(q)));
-  return list.length ? sections(list, 'full', 'all') : '<div class="empty" style="margin-top:18px">Aucune technique ne correspond.</div>';
+  const list = data.moves.filter(m => vis(m) && (!q || (m.nom + ' ' + nm(m.nom) + ' ' + refFull(m.from) + ' ' + refFull(m.to) + ' ' + m.details + ' ' + m.tips + ' ' + m.danger).toLowerCase().includes(q)));
+  return list.length ? sections(list, 'full', 'all') : '<div class="empty" style="margin-top:18px">' + tr('Aucune technique ne correspond.') + '</div>';
 }
 function vMoves() {
-  return `<main class="page"><div class="hhead"><div><p class="eyebrow">Mon jeu</p><h1 class="ser">Techniques</h1></div><button class="ib" data-act="newmove" aria-label="Ajouter une technique">${IC.plus}</button></div>
+  return `<main class="page"><div class="hhead"><div><p class="eyebrow">${tr('Mon jeu')}</p><h1 class="ser">${tr('Techniques')}</h1></div><button class="ib" data-act="newmove" aria-label="${tr('Ajouter une technique')}">${IC.plus}</button></div>
   <p class="count">${pl(data.moves.length, 'technique')}</p>
-  <label class="f"><span class="hint">Rechercher</span><input id="q" type="search" value="${esc(query)}" placeholder="Nom, position, note…" autocomplete="off"></label>
+  <label class="f"><span class="hint">${tr('Rechercher')}</span><input id="q" type="search" value="${esc(query)}" placeholder="${tr('Nom, position, note…')}" autocomplete="off"></label>
   ${chips()}<div id="mlist">${movesList()}</div></main>`;
 }
 
@@ -649,103 +758,104 @@ function vSeq() {
   const refs = allRefs();
   if (!refs.includes(seqStart)) seqStart = refs.find(r => paths(r).length) || refs[0];
   const ps = seqStart ? paths(seqStart) : [];
-  return `<main class="page"><div class="hhead"><div><p class="eyebrow">Mon jeu</p><h1 class="ser">Séquences</h1></div></div>
-  <p class="count">Tous les chemins vers une soumission, en quatre techniques au plus.</p>
-  <label class="f">Je pars de<select id="seqs">${refs.map(r => `<option value="${esc(r)}"${r === seqStart ? ' selected' : ''}>${esc(refFull(r))}</option>`).join('')}</select></label>
+  return `<main class="page"><div class="hhead"><div><p class="eyebrow">${tr('Mon jeu')}</p><h1 class="ser">${tr('Séquences')}</h1></div></div>
+  <p class="count">${tr('Tous les chemins vers une soumission, en quatre techniques au plus.')}</p>
+  <label class="f">${tr('Je pars de')}<select id="seqs">${refs.map(r => `<option value="${esc(r)}"${r === seqStart ? ' selected' : ''}>${esc(refFull(r))}</option>`).join('')}</select></label>
   ${chips()}
-  ${ps.length ? ps.map(path => `<div class="chain"><ol><li class="p">${esc(refFull(seqStart))}</li>${path.map(m => `<li class="m st-${m.status}">${esc(m.nom)}${m.status === 'want' ? ' · à apprendre' : ''}</li><li class="p${m.to === 'fin' ? ' end' : ''}">${m.to === 'fin' ? 'Soumission' : esc(refFull(m.to))}</li>`).join('')}</ol></div>`).join('')
-  : '<div class="empty" style="margin-top:18px">Aucun chemin vers une soumission depuis ici. Ajoute des techniques pour relier tes positions.</div>'}</main>`;
+  ${ps.length ? ps.map(path => `<div class="chain"><ol><li class="p">${esc(refFull(seqStart))}</li>${path.map(m => `<li class="m st-${m.status}">${esc(nm(m.nom))}${m.status === 'want' ? ' · ' + tr('à apprendre') : ''}</li><li class="p${m.to === 'fin' ? ' end' : ''}">${m.to === 'fin' ? tr('Soumission') : esc(refFull(m.to))}</li>`).join('')}</ol></div>`).join('')
+  : '<div class="empty" style="margin-top:18px">' + tr('Aucun chemin vers une soumission depuis ici. Ajoute des techniques pour relier tes positions.') + '</div>'}</main>`;
 }
 
 const maxStripes = () => data.belt.color === 'noire' ? 6 : 4;
 function beltSvg() {
   const [col] = BELTS[data.belt.color], barCol = data.belt.color === 'noire' ? '#c8371e' : '#0d0e10';
   let st = ''; for (let i = 0; i < data.belt.stripes; i++) st += `<rect x="${538 - i * 20}" y="38" width="10" height="44" fill="#f2ede3"/>`;
-  return `<svg viewBox="0 0 600 120" role="img" aria-label="Ceinture ${BELTS[data.belt.color][1].toLowerCase()}, ${pl(data.belt.stripes, 'barrette')}"><rect x="6" y="36" width="588" height="48" rx="6" fill="${col}"/><path d="M14 46h572M14 74h572" stroke="rgba(0,0,0,.25)" stroke-width="1.5" stroke-dasharray="6 5"/><rect x="420" y="36" width="140" height="48" fill="${barCol}"/>${st}</svg>`;
+  return `<svg viewBox="0 0 600 120" role="img" aria-label="${tr('Ceinture {c}, {s}', {c: BELTS[data.belt.color][1].toLowerCase(), s: pl(data.belt.stripes, 'barrette')})}"><rect x="6" y="36" width="588" height="48" rx="6" fill="${col}"/><path d="M14 46h572M14 74h572" stroke="rgba(0,0,0,.25)" stroke-width="1.5" stroke-dasharray="6 5"/><rect x="420" y="36" width="140" height="48" fill="${barCol}"/>${st}</svg>`;
 }
 function vBelt() {
   const n = k => data.moves.filter(m => m.status === k).length, tot = data.moves.length || 1;
   const cand = allRefs().filter(r => data.moves.some(m => m.from === r));
   if (!cand.includes(revRef)) { const pool = cand.length > 1 ? cand.filter(r => r !== lastRev) : cand; revRef = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null; }
   const rOut = revRef ? data.moves.filter(m => m.from === revRef) : [];
-  return `<main class="page"><div class="hhead"><div><p class="eyebrow">Ma progression</p><h1 class="ser">Ceinture</h1></div></div>
+  return `<main class="page"><div class="hhead"><div><p class="eyebrow">${tr('Ma progression')}</p><h1 class="ser">${tr('Ceinture')}</h1></div></div>
   <div class="beltfig">${beltSvg()}</div>
-  <div class="sec" style="margin-top:12px"><h2 class="ser">Ma ceinture</h2><div class="sw" role="group" aria-label="Couleur">${Object.entries(BELTS).map(([k, [c, l]]) => `<button aria-pressed="${data.belt.color === k}" data-act="beltc" data-id="${k}" style="background:${c}" aria-label="${l}"></button>`).join('')}</div>
-  <div class="step"><button class="ib" data-act="stripe" data-id="-1" aria-label="Retirer une barrette"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button><b>${data.belt.stripes}</b><button class="ib" data-act="stripe" data-id="1" aria-label="Ajouter une barrette">${IC.plus}</button><span class="hint">${data.belt.color === 'noire' ? 'degré' : 'barrette'}${data.belt.stripes > 1 ? 's' : ''} · ${maxStripes()} max</span></div><div style="height:18px"></div></div>
-  <div class="sec"><h2 class="ser">Mes techniques</h2><div class="stats">${['known', 'learning', 'want'].map(k => `<div class="stat"><b>${n(k)}</b><span>${stIcon(k)}${STATUS[k]}</span></div>`).join('')}</div>
-  <p class="hint" style="margin:12px 0 0">${pl(Object.keys(data.journal).length, 'entraînement')} noté${Object.keys(data.journal).length > 1 ? 's' : ''} au dojo.</p><div class="meter"><span style="width:${n('known') / tot * 100}%;background:var(--ink)"></span><span style="width:${n('learning') / tot * 100}%;background:var(--blue)"></span></div><div style="height:18px"></div></div>
-  <div class="sec rev"><p class="eyebrow">Révision</p>${revRef ? `<h2 class="ser big">${esc(refFull(revRef))}</h2><p class="hint">Cite tes ${pl(rOut.length, 'option')} de tête avant de regarder.</p>
-  ${revShow ? `<ol>${rOut.map(m => `<li><b>${esc(m.nom)}</b> → ${esc(refFull(m.to))}</li>`).join('')}</ol>` : ''}
-  <div class="acts">${revShow ? '' : '<button class="btn" data-act="reveal">Voir la réponse</button>'}<button class="btn ghost" data-act="nextrev">Autre position</button></div>` : '<p class="hint">Ajoute des techniques pour pouvoir réviser.</p>'}<div style="height:18px"></div></div>
+  <div class="sec" style="margin-top:12px"><h2 class="ser">${tr('Ma ceinture')}</h2><div class="sw" role="group" aria-label="${tr('Couleur')}">${Object.entries(BELTS).map(([k, [c, l]]) => `<button aria-pressed="${data.belt.color === k}" data-act="beltc" data-id="${k}" style="background:${c}" aria-label="${l}"></button>`).join('')}</div>
+  <div class="step"><button class="ib" data-act="stripe" data-id="-1" aria-label="${tr('Retirer une barrette')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button><b>${data.belt.stripes}</b><button class="ib" data-act="stripe" data-id="1" aria-label="${tr('Ajouter une barrette')}">${IC.plus}</button><span class="hint">${lang === 'pt' ? (data.belt.stripes === 1 ? 'grau' : 'graus') : (data.belt.color === 'noire' ? 'degré' : 'barrette') + (data.belt.stripes > 1 ? 's' : '')} · ${maxStripes()} max</span></div><div style="height:18px"></div></div>
+  <div class="sec"><h2 class="ser">${tr('Mes techniques')}</h2><div class="stats">${['known', 'learning', 'want'].map(k => `<div class="stat"><b>${n(k)}</b><span>${stIcon(k)}${STATUS[k]}</span></div>`).join('')}</div>
+  <p class="hint" style="margin:12px 0 0">${lang === 'pt' ? pl(Object.keys(data.journal).length, 'entraînement') + (Object.keys(data.journal).length === 1 ? ' anotado' : ' anotados') + ' no dojo.' : pl(Object.keys(data.journal).length, 'entraînement') + ' noté' + (Object.keys(data.journal).length > 1 ? 's' : '') + ' au dojo.'}</p><div class="meter"><span style="width:${n('known') / tot * 100}%;background:var(--ink)"></span><span style="width:${n('learning') / tot * 100}%;background:var(--blue)"></span></div><div style="height:18px"></div></div>
+  <div class="sec rev"><p class="eyebrow">${tr('Révision')}</p>${revRef ? `<h2 class="ser big">${esc(refFull(revRef))}</h2><p class="hint">${tr('Cite tes {n} de tête avant de regarder.', {n: pl(rOut.length, 'option')})}</p>
+  ${revShow ? `<ol>${rOut.map(m => `<li><b>${esc(nm(m.nom))}</b> → ${esc(refFull(m.to))}</li>`).join('')}</ol>` : ''}
+  <div class="acts">${revShow ? '' : '<button class="btn" data-act="reveal">' + tr('Voir la réponse') + '</button>'}<button class="btn ghost" data-act="nextrev">${tr('Autre position')}</button></div>` : '<p class="hint">' + tr('Ajoute des techniques pour pouvoir réviser.') + '</p>'}<div style="height:18px"></div></div>
   ${vAccount()}
-  <div class="sec"><h2 class="ser">Sauvegarde</h2><p class="hint">Copie tes données pour les garder ailleurs, ou colle une sauvegarde puis restaure-la.</p><textarea id="io" aria-label="Données"></textarea><div class="acts"><button class="btn ghost" data-act="copy">Copier mes données</button><button class="btn ghost" data-act="import">Restaurer</button></div><div style="height:18px"></div></div>
+  <div class="sec"><h2 class="ser">${tr('Langue')}</h2><div class="chips">${[['fr', 'Français'], ['pt', 'Português (Brasil)']].map(([k, l]) => `<button class="chip" lang="${k === 'pt' ? 'pt-BR' : 'fr'}" aria-pressed="${lang === k}" data-act="lang" data-id="${k}">${l}</button>`).join('')}</div><p class="hint">${tr('Changer la langue recharge l\'appli. Tes données ne changent pas.')}</p><div style="height:12px"></div></div>
+  <div class="sec"><h2 class="ser">${tr('Sauvegarde')}</h2><p class="hint">${tr('Copie tes données pour les garder ailleurs, ou colle une sauvegarde puis restaure-la.')}</p><textarea id="io" aria-label="${tr('Données')}"></textarea><div class="acts"><button class="btn ghost" data-act="copy">${tr('Copier mes données')}</button><button class="btn ghost" data-act="import">${tr('Restaurer')}</button></div><div style="height:18px"></div></div>
   </main>`;
 }
 
 function vAccount() {
-  const head = '<div class="sec"><h2 class="ser">Compte</h2>';
-  if (!FB_ON) return head + '<p class="hint">Mode local. Les comptes ne sont pas encore activés : la configuration Firebase n\'est pas renseignée.</p><div style="height:18px"></div></div>';
+  const head = '<div class="sec"><h2 class="ser">' + tr('Compte') + '</h2>';
+  if (!FB_ON) return head + '<p class="hint">' + tr('Mode local. Les comptes ne sont pas encore activés : la configuration Firebase n\'est pas renseignée.') + '</p><div style="height:18px"></div></div>';
   if (mode === 'account') {
-    const st = syncState === 'ok' ? ['', 'Synchronisé : tes données te suivent sur tous tes appareils.'] : syncState === 'error' ? [' err', 'Synchronisation refusée : vérifie les règles Firestore. Tes modifications restent sur cet appareil.'] : [' off', 'Hors ligne : tes modifications sont gardées ici et seront envoyées au retour du réseau.'];
-    return head + `<p class="hint">Connecté avec <b style="color:var(--ink)">${esc(fbUser?.email || lsGet('bjj-email') || '')}</b></p><p class="sync${st[0]}"><i></i>${st[1]}</p>
-    <div class="acts"><button class="btn ghost" data-act="logout">${delArm === 'logout' ? 'Confirmer la déconnexion' : 'Se déconnecter'}</button></div><div style="height:18px"></div></div>`;
+    const st = syncState === 'ok' ? ['', tr('Synchronisé : tes données te suivent sur tous tes appareils.')] : syncState === 'error' ? [' err', tr('Synchronisation refusée : vérifie les règles Firestore. Tes modifications restent sur cet appareil.')] : [' off', tr('Hors ligne : tes modifications sont gardées ici et seront envoyées au retour du réseau.')];
+    return head + `<p class="hint">${tr('Connecté avec')} <b style="color:var(--ink)">${esc(fbUser?.email || lsGet('bjj-email') || '')}</b></p><p class="sync${st[0]}"><i></i>${st[1]}</p>
+    <div class="acts"><button class="btn ghost" data-act="logout">${delArm === 'logout' ? tr('Confirmer la déconnexion') : tr('Se déconnecter')}</button></div><div style="height:18px"></div></div>`;
   }
-  return head + `<p class="hint">Mode local : tes données restent sur cet appareil. Connecte-toi pour les retrouver sur tous tes appareils. Ce que tu as noté ici sera ajouté à ton compte.</p>
-  <div class="acts"><button class="btn" data-act="authopen">Se connecter ou créer un compte</button></div><div style="height:18px"></div></div>`;
+  return head + `<p class="hint">${tr('Mode local : tes données restent sur cet appareil. Connecte-toi pour les retrouver sur tous tes appareils. Ce que tu as noté ici sera ajouté à ton compte.')}</p>
+  <div class="acts"><button class="btn" data-act="authopen">${tr('Se connecter ou créer un compte')}</button></div><div style="height:18px"></div></div>`;
 }
 function authForm(inGate) {
   const off = !auth;
   return `<form id="fa" class="authf" novalidate>
-  <label class="f">Adresse e-mail<input id="ae" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" value="${esc(lsGet('bjj-email') || '')}" placeholder="toi@exemple.fr"></label>
-  <label class="f">Mot de passe <span class="hint">(6 caractères minimum)</span><input id="ap" type="password" autocomplete="current-password" placeholder="••••••"></label>
-  <p class="amsg${off ? ' err' : ''}" id="amsg" role="status">${off ? (FB_ON ? 'Connexion indisponible : vérifie ta connexion internet puis relance l\'appli.' : 'Les comptes ne sont pas encore configurés.') : ''}</p>
-  <div class="acts"><button class="btn">Se connecter</button><button type="button" class="btn ghost" data-act="signup">Créer un compte</button>${inGate ? '' : '<button type="button" class="btn ghost" data-act="close">Annuler</button>'}</div>
-  <button type="button" class="linkb" data-act="reset">Mot de passe oublié ?</button></form>`;
+  <label class="f">${tr('Adresse e-mail')}<input id="ae" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" value="${esc(lsGet('bjj-email') || '')}" placeholder="${tr('toi@exemple.fr')}"></label>
+  <label class="f">${tr('Mot de passe')} <span class="hint">${tr('(6 caractères minimum)')}</span><input id="ap" type="password" autocomplete="current-password" placeholder="••••••"></label>
+  <p class="amsg${off ? ' err' : ''}" id="amsg" role="status">${off ? tr(FB_ON ? 'Connexion indisponible : vérifie ta connexion internet puis relance l\'appli.' : 'Les comptes ne sont pas encore configurés.') : ''}</p>
+  <div class="acts"><button class="btn">${tr('Se connecter')}</button><button type="button" class="btn ghost" data-act="signup">${tr('Créer un compte')}</button>${inGate ? '' : '<button type="button" class="btn ghost" data-act="close">' + tr('Annuler') + '</button>'}</div>
+  <button type="button" class="linkb" data-act="reset">${tr('Mot de passe oublié ?')}</button></form>`;
 }
 function vGate() {
-  return `<main class="gate"><p class="eyebrow">Carnet de tatami</p><h1 class="ser">Plan de jeu BJJ</h1>
-  <p class="hint" style="font-size:16px;margin:0">Connecte-toi pour retrouver ton jeu et ton carnet sur tous tes appareils.</p>
+  return `<main class="gate"><div class="glang">${[['fr', 'FR'], ['pt', 'PT-BR']].map(([k, l]) => `<button class="chip sm" aria-pressed="${lang === k}" data-act="lang" data-id="${k}">${l}</button>`).join('')}</div><p class="eyebrow">${tr('Carnet de tatami')}</p><h1 class="ser">${tr('Plan de jeu BJJ')}</h1>
+  <p class="hint" style="font-size:16px;margin:0">${tr('Connecte-toi pour retrouver ton jeu et ton carnet sur tous tes appareils.')}</p>
   ${authForm(true)}
-  <div class="or">ou</div>
-  <button class="btn ghost wide" data-act="local">Continuer en local</button>
-  <p class="hint" style="margin-top:10px">Tes données restent sur cet appareil. Tu pourras te connecter plus tard depuis l'onglet Ceinture : ce que tu auras noté sera ajouté à ton compte.</p></main>`;
+  <div class="or">${tr('ou')}</div>
+  <button class="btn ghost wide" data-act="local">${tr('Continuer en local')}</button>
+  <p class="hint" style="margin-top:10px">${tr('Tes données restent sur cet appareil. Tu pourras te connecter plus tard depuis l\'onglet Ceinture : ce que tu auras noté sera ajouté à ton compte.')}</p></main>`;
 }
 
 function uniqMoves() {
   const seen = new Set();
-  return [...data.moves].sort((a, b) => a.nom.localeCompare(b.nom, 'fr')).filter(m => { const k = m.nom.trim().toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+  return [...data.moves].sort((a, b) => nm(a.nom).localeCompare(nm(b.nom), lang)).filter(m => { const k = m.nom.trim().toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
 }
 function bankResults(q, forDay) {
   q = norm(q); if (!q) return '';
-  const mine = uniqMoves().filter(m => norm(m.nom).includes(q)).slice(0, 5);
-  const have = new Set(data.moves.map(m => norm(m.nom)));
-  const bank = MOVE_BANK.map((b, i) => [b, i]).filter(([b]) => !have.has(norm(b[0])) && norm(b[0] + ' ' + b[5]).includes(q)).slice(0, 6);
+  const mine = uniqMoves().filter(m => norm(m.nom + ' ' + nm(m.nom)).includes(q)).slice(0, 5);
+  const have = new Set(data.moves.flatMap(m => [norm(m.nom), norm(nm(m.nom))]));
+  const bank = MOVE_BANK.map((b, i) => [b, i]).filter(([b]) => !have.has(norm(b[0])) && !have.has(norm(nm(b[0]))) && norm(b[0] + ' ' + nm(b[0]) + ' ' + b[5]).includes(q)).slice(0, 6);
   const item = (act, id, nom, sub) => `<button type="button" class="bitem" data-act="${act}" data-id="${id}"><b>${esc(nom)}</b><span>${esc(sub)}</span></button>`;
   const groupCount = m => data.moves.filter(x => x.id === m.id || (m.g && x.g === m.g)).length;
-  return (mine.length ? '<p class="bh">Dans mon jeu</p>' + mine.map(m => item(forDay ? 'dpick' : 'pickmine', esc(m.id), m.nom, m.type + ' · ' + pl(groupCount(m), 'position'))).join('') : '')
-    + (bank.length ? '<p class="bh">Banque de techniques</p>' + bank.map(([b, i]) => item(forDay ? 'dpickb' : 'pickbank', i, b[0], b[1] + ' · ' + GI[b[2]])).join('') : '')
-    + (!mine.length && !bank.length ? `<p class="hint" style="margin:8px 0">Pas encore dans la base. ${forDay ? 'Touche Ajouter pour la noter quand même.' : `<button type="button" class="linkb" data-act="pickname">Créer « ${esc(q)} »</button>`}</p>` : '');
+  return (mine.length ? '<p class="bh">' + tr('Dans mon jeu') + '</p>' + mine.map(m => item(forDay ? 'dpick' : 'pickmine', esc(m.id), nm(m.nom), nm(m.type) + ' · ' + pl(groupCount(m), 'position'))).join('') : '')
+    + (bank.length ? '<p class="bh">' + tr('Banque de techniques') + '</p>' + bank.map(([b, i]) => item(forDay ? 'dpickb' : 'pickbank', i, nm(b[0]), nm(b[1]) + ' · ' + GI[b[2]])).join('') : '')
+    + (!mine.length && !bank.length ? `<p class="hint" style="margin:8px 0">${tr('Pas encore dans la base.')} ${forDay ? tr('Touche Ajouter pour la noter quand même.') : `<button type="button" class="linkb" data-act="pickname">${esc(tr('Créer « {q} »', {q}))}</button>`}</p>` : '');
 }
 function posResults() {
   const box = $('#pres'); if (!box) return;
   const q = norm($('#psearch')?.value);
-  const list = POS_BANK.filter(b => !P(b[0]) && !data.positions.some(p => norm(p.nom) === norm(b[1])) && (!q || norm(b[1]).includes(q)));
-  box.innerHTML = list.length ? list.map(b => `<button type="button" class="bitem" data-act="addbankpos" data-id="${b[0]}"><b>${esc(b[1])}</b><span>${esc(b.slice(2).join(' / '))}</span></button>`).join('')
-    : `<p class="hint" style="margin:8px 0">${q ? 'Pas dans la banque : crée-la ci-dessous.' : 'Toutes les positions de la banque sont déjà dans ton jeu.'}</p>`;
+  const list = POS_BANK.filter(b => !P(b[0]) && !data.positions.some(p => norm(p.nom) === norm(b[1])) && (!q || norm(b[1] + ' ' + nm(b[1])).includes(q)));
+  box.innerHTML = list.length ? list.map(b => `<button type="button" class="bitem" data-act="addbankpos" data-id="${b[0]}"><b>${esc(nm(b[1]))}</b><span>${esc(b.slice(2).map(nm).join(' / '))}</span></button>`).join('')
+    : `<p class="hint" style="margin:8px 0">${tr(q ? 'Pas dans la banque : crée-la ci-dessous.' : 'Toutes les positions de la banque sont déjà dans ton jeu.')}</p>`;
 }
 function usesBox() {
   const box = $('#fuses'); if (!box || !sheet) return;
   const from = $('#fm [name=from]')?.value;
   sheet.uses.delete(from);
   const ids = [...data.positions.map(p => p.id), ...(sheet.extra || []).filter(id => !P(id))];
-  box.innerHTML = ids.map(id => { const p = PX(id); return `<div class="urow"><span>${esc(p.nom)}${P(id) ? '' : ' <i class="hint">· nouvelle</i>'}</span><div class="uch">${p.sides.map((l, i) => { const r = id + ':' + i;
-    return r === from ? `<span class="chip sm cur">${esc(l)} · ici</span>` : `<button type="button" class="chip sm" aria-pressed="${sheet.uses.has(r)}" data-act="use" data-id="${esc(r)}">${esc(l)}</button>`; }).join('')}</div></div>`; }).join('');
-  const c = $('#fusesc'); if (c) c.textContent = sheet.uses.size ? '· ' + sheet.uses.size + (sheet.uses.size > 1 ? ' autres positions' : ' autre position') : '';
+  box.innerHTML = ids.map(id => { const p = PX(id); return `<div class="urow"><span>${esc(nm(p.nom))}${P(id) ? '' : ' <i class="hint">' + tr('· nouvelle') + '</i>'}</span><div class="uch">${p.sides.map((l, i) => { const r = id + ':' + i;
+    return r === from ? `<span class="chip sm cur">${esc(nm(l))}${tr(' · ici')}</span>` : `<button type="button" class="chip sm" aria-pressed="${sheet.uses.has(r)}" data-act="use" data-id="${esc(r)}">${esc(nm(l))}</button>`; }).join('')}</div></div>`; }).join('');
+  const c = $('#fusesc'); if (c) c.textContent = sheet.uses.size ? '· ' + sheet.uses.size + tr(sheet.uses.size > 1 ? ' autres positions' : ' autre position') : '';
 }
 
 /* ---------- dojo ---------- */
-const DAYS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
-const MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+const DAYS = lang === 'pt' ? ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'] : ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+const MONTHS = lang === 'pt' ? ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'] : ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 const dkey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const kdate = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d, 12); };
 const fmtDay = k => { const d = kdate(k); return d.getDate() + ' ' + MONTHS[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? ' ' + d.getFullYear() : ''); };
@@ -758,30 +868,30 @@ const techLink = t => t.id && data.moves.some(m => m.id === t.id);
 function vDojo() {
   const days = weekDays(weekOff), today = dkey(new Date()), a = days[0], z = days[6];
   const label = a.getDate() + (a.getMonth() !== z.getMonth() ? ' ' + MONTHS[a.getMonth()] : '') + ' – ' + z.getDate() + ' ' + MONTHS[z.getMonth()] + ' ' + z.getFullYear();
-  const rel = weekOff === 0 ? 'Cette semaine' : weekOff === -1 ? 'Semaine dernière' : 'Il y a ' + (-weekOff) + ' semaines';
+  const rel = weekOff === 0 ? tr('Cette semaine') : weekOff === -1 ? tr('Semaine dernière') : tr('Il y a {n} semaines', {n: -weekOff});
   const ents = days.map(d => data.journal[dkey(d)]).filter(Boolean);
   const note = (lab, txt, c) => txt ? `<div class="dn ${c}"><span>${lab}</span><p>${esc(txt)}</p></div>` : '';
   const card = (d, i) => {
     const k = dkey(d), e = data.journal[k], isT = k === today;
-    return `<article class="day${isT ? ' today' : ''}"><div class="dh"><div><h2 class="ser">${DAYS[i]}</h2><span>${d.getDate()} ${MONTHS[d.getMonth()]}</span></div>${isT ? '<span class="tag">Aujourd\'hui</span>' : ''}<button class="ib" data-act="day" data-id="${k}" aria-label="${e ? 'Modifier' : 'Noter'} ${DAYS[i].toLowerCase()} ${d.getDate()}">${e ? IC.edit : IC.plus}</button></div>
-    ${e ? `${e.techs.length ? `<div class="tchips">${e.techs.map(t => techLink(t) ? `<button class="tchip" data-act="move" data-id="${esc(t.id)}">${esc(t.nom)}</button>` : `<span class="tchip free">${esc(t.nom)}</span>`).join('')}</div>` : ''}${note('Sensations', e.feel, 'f')}${note('Bien fait', e.good, 'g')}${note('À travailler', e.bad, 'b')}`
-      : `<button class="dempty" data-act="day" data-id="${k}">${k > today ? 'À venir' : 'Rien de noté'}</button>`}</article>`;
+    return `<article class="day${isT ? ' today' : ''}"><div class="dh"><div><h2 class="ser">${DAYS[i]}</h2><span>${d.getDate()} ${MONTHS[d.getMonth()]}</span></div>${isT ? '<span class="tag">' + tr('Aujourd\'hui') + '</span>' : ''}<button class="ib" data-act="day" data-id="${k}" aria-label="${tr(e ? 'Modifier' : 'Noter')} ${DAYS[i].toLowerCase()} ${d.getDate()}">${e ? IC.edit : IC.plus}</button></div>
+    ${e ? `${e.techs.length ? `<div class="tchips">${e.techs.map(t => techLink(t) ? `<button class="tchip" data-act="move" data-id="${esc(t.id)}">${esc(nm(t.nom))}</button>` : `<span class="tchip free">${esc(nm(t.nom))}</span>`).join('')}</div>` : ''}${note(tr('Sensations'), e.feel, 'f')}${note(tr('Bien fait'), e.good, 'g')}${note(tr('À travailler'), e.bad, 'b')}`
+      : `<button class="dempty" data-act="day" data-id="${k}">${tr(k > today ? 'À venir' : 'Rien de noté')}</button>`}</article>`;
   };
-  return `<main class="page"><div class="hhead"><div><p class="eyebrow">Mon carnet</p><h1 class="ser">Dojo</h1></div></div>
-  <div class="wk"><button class="ib" data-act="wk" data-id="-1" aria-label="Semaine précédente">${IC.back}</button><div class="wkl"><b>${label}</b><span>${rel}</span></div><button class="ib" data-act="wk" data-id="1" aria-label="Semaine suivante"${weekOff >= 0 ? ' disabled' : ''}><span style="display:grid;transform:scaleX(-1)">${IC.back}</span></button></div>
-  ${weekOff ? '<div style="text-align:center"><button class="linkb" data-act="wk" data-id="0">Revenir à cette semaine</button></div>' : ''}
-  <p class="count" style="text-align:center">${pl(ents.length, 'entraînement')} · ${pl(ents.reduce((n, e) => n + e.techs.length, 0), 'technique')} notée${ents.reduce((n, e) => n + e.techs.length, 0) > 1 ? 's' : ''}</p>
+  return `<main class="page"><div class="hhead"><div><p class="eyebrow">${tr('Mon carnet')}</p><h1 class="ser">Dojo</h1></div></div>
+  <div class="wk"><button class="ib" data-act="wk" data-id="-1" aria-label="${tr('Semaine précédente')}">${IC.back}</button><div class="wkl"><b>${label}</b><span>${rel}</span></div><button class="ib" data-act="wk" data-id="1" aria-label="${tr('Semaine suivante')}"${weekOff >= 0 ? ' disabled' : ''}><span style="display:grid;transform:scaleX(-1)">${IC.back}</span></button></div>
+  ${weekOff ? '<div style="text-align:center"><button class="linkb" data-act="wk" data-id="0">' + tr('Revenir à cette semaine') + '</button></div>' : ''}
+  <p class="count" style="text-align:center">${(nt => pl(ents.length, 'entraînement') + ' · ' + pl(nt, 'technique') + (lang === 'pt' ? (nt === 1 ? ' anotada' : ' anotadas') : ' notée' + (nt > 1 ? 's' : '')))(ents.reduce((n, e) => n + e.techs.length, 0))}</p>
   <div class="days">${days.map((d, i) => data.dojo.days[i] ? card(d, i) : '').join('')}</div>
-  <details class="sec cfg"><summary>Jours affichés</summary><p class="hint">Masque les jours où tu ne t'entraînes jamais. Les notes déjà prises sont conservées.</p><div class="chips">${DAYS.map((d, i) => `<button class="chip" aria-pressed="${data.dojo.days[i]}" data-act="dayt" data-id="${i}">${d}</button>`).join('')}</div><div style="height:16px"></div></details>
+  <details class="sec cfg"><summary>${tr('Jours affichés')}</summary><p class="hint">${tr('Masque les jours où tu ne t\'entraînes jamais. Les notes déjà prises sont conservées.')}</p><div class="chips">${DAYS.map((d, i) => `<button class="chip" aria-pressed="${data.dojo.days[i]}" data-act="dayt" data-id="${i}">${d}</button>`).join('')}</div><div style="height:16px"></div></details>
   </main>`;
 }
 function dayTechs() {
   const box = $('#dtechs'); if (!box || !sheet) return;
-  box.innerHTML = sheet.techs.length ? sheet.techs.map((t, i) => `<span class="tchip">${i + 1}. ${esc(t.nom)}<button type="button" data-act="dtrm" data-id="${i}" aria-label="Retirer ${esc(t.nom)}">×</button></span>`).join('') : '<span class="hint">Aucune technique pour l\'instant.</span>';
+  box.innerHTML = sheet.techs.length ? sheet.techs.map((t, i) => `<span class="tchip">${i + 1}. ${esc(nm(t.nom))}<button type="button" data-act="dtrm" data-id="${i}" aria-label="${esc(tr('Retirer {n}', {n: nm(t.nom)}))}">×</button></span>`).join('') : '<span class="hint">' + tr('Aucune technique pour l\'instant.') + '</span>';
 }
 function addFree() {
   const inp = $('#dfree'); const nom = inp.value.trim(); if (!nom) return;
-  const m = data.moves.find(x => x.nom.toLowerCase() === nom.toLowerCase());
+  const m = data.moves.find(x => norm(x.nom) === norm(nom) || norm(nm(x.nom)) === norm(nom));
   sheet.techs.push(m ? {id: m.id, nom: m.nom} : {id: '', nom});
   inp.value = ''; $('#dres').innerHTML = ''; dayTechs(); inp.focus();
 }
@@ -791,58 +901,58 @@ function vSheet() {
   let body = '';
   if (sheet.kind === 'move') {
     const m = sheet.id ? data.moves.find(x => x.id === sheet.id) : null, pre = sheet.pre || {};
-    const val = k => m ? m[k] : (pre[k] || '');
+    const val = k => { const v = m ? m[k] : (pre[k] || ''); return k === 'nom' || k === 'details' ? nm(v) : v; };
     const from = m ? m.from : sheet.from || allRefs()[0], to = m ? m.to : pre.to || 'fin', type = m ? m.type : pre.type || 'Soumission', st = m ? m.status : 'learning', gi = m ? m.gi : pre.gi || 'both';
     if (!sheet.uses) sheet.uses = new Set(m && m.g ? data.moves.filter(x => x.g === m.g && x.id !== m.id).map(x => x.from) : []);
     const extraRefs = (sheet.extra || []).filter(id => !P(id)).flatMap(id => bankPos(id).sides.map((_, i) => id + ':' + i));
-    const ropts = (sel, fin) => (fin ? `<option value="fin"${sel === 'fin' ? ' selected' : ''}>Finition (soumission)</option>` : '') + [...allRefs(), ...extraRefs].map(r => `<option value="${esc(r)}"${r === sel ? ' selected' : ''}>${esc(refLabel(r))}${P(r.split(':')[0]) ? '' : ' (nouvelle)'}</option>`).join('');
+    const ropts = (sel, fin) => (fin ? `<option value="fin"${sel === 'fin' ? ' selected' : ''}>${tr('Finition (soumission)')}</option>` : '') + [...allRefs(), ...extraRefs].map(r => `<option value="${esc(r)}"${r === sel ? ' selected' : ''}>${esc(refLabel(r))}${P(r.split(':')[0]) ? '' : tr(' (nouvelle)')}</option>`).join('');
     const seen = m ? Object.keys(data.journal).filter(k => data.journal[k].techs.some(t => t.id === m.id)).sort().reverse() : [];
-    const vid = (m && /^https:\/\//.test(m.video) ? `<a class="linkb" href="${esc(m.video)}" target="_blank" rel="noopener">Ouvrir la vidéo</a>` : '')
-      + (seen.length ? `<p class="hint" style="margin-top:12px">Vue au dojo : ${seen.slice(0, 6).map(fmtDay).join(', ')}${seen.length > 6 ? ' et ' + (seen.length - 6) + ' autre' + (seen.length > 7 ? 's' : '') : ''}</p>` : '');
+    const vid = (m && /^https:\/\//.test(m.video) ? `<a class="linkb" href="${esc(m.video)}" target="_blank" rel="noopener">${tr('Ouvrir la vidéo')}</a>` : '')
+      + (seen.length ? `<p class="hint" style="margin-top:12px">${tr('Vue au dojo : ')}${seen.slice(0, 6).map(fmtDay).join(', ')}${seen.length > 6 ? tr(seen.length > 7 ? ' et {n} autres' : ' et {n} autre', {n: seen.length - 6}) : ''}</p>` : '');
     const radio = (name, opts, cur) => `<div class="radio">${opts.map(([k, l, ic]) => `<label><input type="radio" name="${name}" value="${k}"${k === cur ? ' checked' : ''}><span>${ic || ''}${l}</span></label>`).join('')}</div>`;
-    body = `<h2 class="ser" id="sh-t">${m ? 'Technique' : 'Nouvelle technique'}</h2><form id="fm">
-    ${m ? '' : `<div class="bank"><label class="f">Chercher un mouvement<input id="fsearch" type="search" value="${esc(sheet.q || '')}" placeholder="ex. armlock, triangle, toreando…" autocomplete="off"></label><div id="fres" class="bres"></div>${sheet.picked ? `<p class="picked">Basée sur : <b>${esc(sheet.picked)}</b></p>` : '<p class="hint">Cherche d\'abord dans tes techniques et la banque. Sinon, remplis la fiche pour la créer.</p>'}</div>`}
-    <label class="f">Nom<input name="nom" required value="${esc(val('nom'))}" placeholder="ex. Raspagem borboleta" autocomplete="off"></label>
-    <label class="f">Départ<select name="from" id="ffrom">${ropts(from, false)}</select></label>
-    <label class="f">Type<select name="type" id="ftype">${TYPES.map(t => `<option${t[0] === type ? ' selected' : ''}>${esc(t[0])}</option>`).join('')}</select></label>
-    <label class="f">Arrivée<select name="to" id="fto">${ropts(to, true)}</select></label>
-    <div class="f fl">Pratique${radio('gi', [['gi', 'Gi'], ['nogi', 'No-gi'], ['both', 'Gi et no-gi']], gi)}</div>
-    <div class="f fl">Statut${radio('status', Object.keys(STATUS).map(k => [k, STATUS[k], stIcon(k)]), st)}</div>
-    <label class="f">Détails<textarea name="details" placeholder="Les étapes, les prises, le placement…">${esc(val('details'))}</textarea></label>
-    <label class="f">Tips<textarea name="tips" placeholder="Les petits détails qui la font marcher…">${esc(val('tips'))}</textarea></label>
-    <label class="f dangerbox"><span class="dl">Danger</span><span class="hint">Risques de blessure, ce qu'il ne faut jamais faire, ce qu'il faut surveiller chez le partenaire.</span><textarea name="danger" placeholder="ex. Appliquer lentement : le coude casse vite.">${esc(val('danger'))}</textarea></label>
-    <label class="f">Lien vidéo <span class="hint">(optionnel)</span><input name="video" type="url" value="${esc(val('video'))}" placeholder="https://…"></label>
+    body = `<h2 class="ser" id="sh-t">${tr(m ? 'Technique' : 'Nouvelle technique')}</h2><form id="fm">
+    ${m ? '' : `<div class="bank"><label class="f">${tr('Chercher un mouvement')}<input id="fsearch" type="search" value="${esc(sheet.q || '')}" placeholder="${tr('ex. armlock, triangle, toreando…')}" autocomplete="off"></label><div id="fres" class="bres"></div>${sheet.picked ? `<p class="picked">${tr('Basée sur : ')}<b>${esc(sheet.picked)}</b></p>` : '<p class="hint">' + tr('Cherche d\'abord dans tes techniques et la banque. Sinon, remplis la fiche pour la créer.') + '</p>'}</div>`}
+    <label class="f">${tr('Nom')}<input name="nom" required value="${esc(val('nom'))}" placeholder="${tr('ex. Raspagem borboleta')}" autocomplete="off"></label>
+    <label class="f">${tr('Départ')}<select name="from" id="ffrom">${ropts(from, false)}</select></label>
+    <label class="f">${tr('Type')}<select name="type" id="ftype">${TYPES.map(t => `<option value="${esc(t[0])}"${t[0] === type ? ' selected' : ''}>${esc(nm(t[0]))}</option>`).join('')}</select></label>
+    <label class="f">${tr('Arrivée')}<select name="to" id="fto">${ropts(to, true)}</select></label>
+    <div class="f fl">${tr('Pratique')}${radio('gi', [['gi', 'Gi'], ['nogi', 'No-gi'], ['both', GI.both]], gi)}</div>
+    <div class="f fl">${tr('Statut')}${radio('status', Object.keys(STATUS).map(k => [k, STATUS[k], stIcon(k)]), st)}</div>
+    <label class="f">${tr('Détails')}<textarea name="details" placeholder="${tr('Les étapes, les prises, le placement…')}">${esc(val('details'))}</textarea></label>
+    <label class="f">${tr('Tips')}<textarea name="tips" placeholder="${tr('Les petits détails qui la font marcher…')}">${esc(val('tips'))}</textarea></label>
+    <label class="f dangerbox"><span class="dl">${tr('Danger')}</span><span class="hint">${tr('Risques de blessure, ce qu\'il ne faut jamais faire, ce qu\'il faut surveiller chez le partenaire.')}</span><textarea name="danger" placeholder="${tr('ex. Appliquer lentement : le coude casse vite.')}">${esc(val('danger'))}</textarea></label>
+    <label class="f">${tr('Lien vidéo')} <span class="hint">${tr('(optionnel)')}</span><input name="video" type="url" value="${esc(val('video'))}" placeholder="https://…"></label>
     ${vid}
-    <details class="uses"${sheet.uses.size ? ' open' : ''}><summary>Où est-elle utilisée ? <span id="fusesc" class="hint"></span></summary><p class="hint">Coche les autres positions d'où tu peux la faire. Elle y sera ajoutée et reliée : nom, type, détails, tips et danger restent les mêmes partout. Le statut et l'arrivée restent propres à chaque position.</p><div id="fuses"></div></details>
-    <div class="acts"><button class="btn">Enregistrer</button><button type="button" class="btn ghost" data-act="close">Annuler</button>${m ? `<button type="button" class="btn danger" data-act="delmove" data-id="${esc(m.id)}">${delArm === m.id ? 'Confirmer' : 'Supprimer'}</button>` : ''}</div>
-    ${m && m.g ? '<p class="hint">Supprimer la retire seulement de cette position.</p>' : ''}</form>`;
+    <details class="uses"${sheet.uses.size ? ' open' : ''}><summary>${tr('Où est-elle utilisée ? ')}<span id="fusesc" class="hint"></span></summary><p class="hint">${tr('Coche les autres positions d\'où tu peux la faire. Elle y sera ajoutée et reliée : nom, type, détails, tips et danger restent les mêmes partout. Le statut et l\'arrivée restent propres à chaque position.')}</p><div id="fuses"></div></details>
+    <div class="acts"><button class="btn">${tr('Enregistrer')}</button><button type="button" class="btn ghost" data-act="close">${tr('Annuler')}</button>${m ? `<button type="button" class="btn danger" data-act="delmove" data-id="${esc(m.id)}">${tr(delArm === m.id ? 'Confirmer' : 'Supprimer')}</button>` : ''}</div>
+    ${m && m.g ? '<p class="hint">' + tr('Supprimer la retire seulement de cette position.') + '</p>' : ''}</form>`;
   } else if (sheet.kind === 'day') {
     const e = data.journal[sheet.id], d = kdate(sheet.id);
     body = `<h2 class="ser" id="sh-t">${DAYS[(d.getDay() + 6) % 7]} ${fmtDay(sheet.id)}</h2><form id="fd">
-    <div class="f fl">Techniques du jour</div>
+    <div class="f fl">${tr('Techniques du jour')}</div>
     <div class="tchips" id="dtechs" style="margin-top:8px"></div>
-    <label class="f"><span class="hint">Ajouter une technique : cherche dans ton jeu et la banque, ou tape un nom libre. Tu peux en ajouter autant que tu veux.</span><span class="inl"><input id="dfree" type="search" placeholder="ex. Kimura" autocomplete="off"><button type="button" class="btn ghost" data-act="dfree">Ajouter</button></span></label>
+    <label class="f"><span class="hint">${tr('Ajouter une technique : cherche dans ton jeu et la banque, ou tape un nom libre. Tu peux en ajouter autant que tu veux.')}</span><span class="inl"><input id="dfree" type="search" placeholder="ex. Kimura" autocomplete="off"><button type="button" class="btn ghost" data-act="dfree">${tr('Ajouter')}</button></span></label>
     <div id="dres" class="bres"></div>
-    <label class="f">Sensations<textarea name="feel" placeholder="Énergie, cardio, état d'esprit, partenaires…">${esc(e?.feel)}</textarea></label>
-    <label class="f">Ce que j'ai bien fait<textarea name="good" placeholder="Ce qui a marché en sparring…">${esc(e?.good)}</textarea></label>
-    <label class="f">À travailler<textarea name="bad" placeholder="Ce qui a coincé, les questions à poser au prof…">${esc(e?.bad)}</textarea></label>
-    <div class="acts"><button class="btn">Enregistrer</button><button type="button" class="btn ghost" data-act="close">Annuler</button>${e ? `<button type="button" class="btn danger" data-act="dayclear" data-id="${sheet.id}">${delArm === sheet.id ? 'Confirmer' : 'Effacer la journée'}</button>` : ''}</div></form>`;
+    <label class="f">${tr('Sensations')}<textarea name="feel" placeholder="${tr('Énergie, cardio, état d\'esprit, partenaires…')}">${esc(e?.feel)}</textarea></label>
+    <label class="f">${tr('Ce que j\'ai bien fait')}<textarea name="good" placeholder="${tr('Ce qui a marché en sparring…')}">${esc(e?.good)}</textarea></label>
+    <label class="f">${tr('À travailler')}<textarea name="bad" placeholder="${tr('Ce qui a coincé, les questions à poser au prof…')}">${esc(e?.bad)}</textarea></label>
+    <div class="acts"><button class="btn">${tr('Enregistrer')}</button><button type="button" class="btn ghost" data-act="close">${tr('Annuler')}</button>${e ? `<button type="button" class="btn danger" data-act="dayclear" data-id="${sheet.id}">${tr(delArm === sheet.id ? 'Confirmer' : 'Effacer la journée')}</button>` : ''}</div></form>`;
   } else if (sheet.kind === 'pos') {
     const p = sheet.id ? P(sheet.id) : null;
     const used = p && data.moves.some(m => m.from.split(':')[0] === p.id || m.to.split(':')[0] === p.id);
     const form = `<form id="fp">
-    <label class="f">Nom<input name="nom" required value="${esc(p?.nom)}" placeholder="ex. Garde Worm"></label>
-    <label class="f">Premier côté<input name="s0" required value="${esc(p ? p.sides[0] : 'Dessus')}"></label>
-    <label class="f">Deuxième côté <span class="hint">(vide si la position n'a qu'un côté)</span><input name="s1" value="${esc(p ? p.sides[1] || '' : 'Dessous')}"></label>
-    <div class="acts"><button class="btn">${p ? 'Enregistrer' : 'Créer la position'}</button><button type="button" class="btn ghost" data-act="close">Annuler</button>${p && !used ? `<button type="button" class="btn danger" data-act="delpos" data-id="${esc(p.id)}">${delArm === p.id ? 'Confirmer' : 'Supprimer'}</button>` : ''}</div>
-    ${p && used ? '<p class="hint">Pour supprimer cette position, retire d\'abord les techniques qui la concernent.</p>' : ''}</form>`;
-    body = p ? `<h2 class="ser" id="sh-t">Modifier la position</h2>${form}`
-      : `<h2 class="ser" id="sh-t">Ajouter une position</h2><label class="f">Chercher dans la banque<input id="psearch" type="search" placeholder="ex. De La Riva, nord-sud…" autocomplete="off"></label><div id="pres" class="bres"></div>
-      <details class="uses"><summary>Créer une position personnalisée</summary>${form}</details>`;
+    <label class="f">${tr('Nom')}<input name="nom" required value="${esc(p ? nm(p.nom) : '')}" placeholder="${tr('ex. Garde Worm')}"></label>
+    <label class="f">${tr('Premier côté')}<input name="s0" required value="${esc(nm(p ? p.sides[0] : 'Dessus'))}"></label>
+    <label class="f">${tr('Deuxième côté')} <span class="hint">${tr('(vide si la position n\'a qu\'un côté)')}</span><input name="s1" value="${esc(nm(p ? p.sides[1] || '' : 'Dessous'))}"></label>
+    <div class="acts"><button class="btn">${tr(p ? 'Enregistrer' : 'Créer la position')}</button><button type="button" class="btn ghost" data-act="close">${tr('Annuler')}</button>${p && !used ? `<button type="button" class="btn danger" data-act="delpos" data-id="${esc(p.id)}">${tr(delArm === p.id ? 'Confirmer' : 'Supprimer')}</button>` : ''}</div>
+    ${p && used ? '<p class="hint">' + tr('Pour supprimer cette position, retire d\'abord les techniques qui la concernent.') + '</p>' : ''}</form>`;
+    body = p ? `<h2 class="ser" id="sh-t">${tr('Modifier la position')}</h2>${form}`
+      : `<h2 class="ser" id="sh-t">${tr('Ajouter une position')}</h2><label class="f">${tr('Chercher dans la banque')}<input id="psearch" type="search" placeholder="${tr('ex. De La Riva, nord-sud…')}" autocomplete="off"></label><div id="pres" class="bres"></div>
+      <details class="uses"><summary>${tr('Créer une position personnalisée')}</summary>${form}</details>`;
   } else if (sheet.kind === 'auth') {
-    body = `<h2 class="ser" id="sh-t">Mon compte</h2><p class="hint">Tes données de cet appareil seront ajoutées à ton compte.</p>${authForm(false)}`;
+    body = `<h2 class="ser" id="sh-t">${tr('Mon compte')}</h2><p class="hint">${tr('Tes données de cet appareil seront ajoutées à ton compte.')}</p>${authForm(false)}`;
   } else {
-    body = `<h2 class="ser" id="sh-t">Afficher</h2><p class="hint">Choisis les statuts visibles dans le diagramme, les listes et les séquences.</p>${chips()}<div class="acts"><button class="btn" data-act="close">Terminé</button><button class="btn ghost" data-act="showall">Tout afficher</button></div>`;
+    body = `<h2 class="ser" id="sh-t">${tr('Afficher')}</h2><p class="hint">${tr('Choisis les statuts visibles dans le diagramme, les listes et les séquences.')}</p>${chips()}<div class="acts"><button class="btn" data-act="close">${tr('Terminé')}</button><button class="btn ghost" data-act="showall">${tr('Tout afficher')}</button></div>`;
   }
   return `<div class="scrim" data-act="close"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="grab"></div>${body}</div>`;
 }
@@ -868,7 +978,7 @@ function drawWires() {
 }
 
 /* ---------- render & routing ---------- */
-const tabs = [['positions', 'Positions', IC.positions], ['moves', 'Techniques', IC.moves], ['dojo', 'Dojo', IC.dojo], ['seq', 'Séquences', IC.seq], ['belt', 'Ceinture', IC.belt]];
+const tabs = [['positions', tr('Positions'), IC.positions], ['moves', tr('Techniques'), IC.moves], ['dojo', tr('Dojo'), IC.dojo], ['seq', tr('Séquences'), IC.seq], ['belt', tr('Ceinture'), IC.belt]];
 function render() {
   const toastHtml = `<div class="toast${Date.now() < toastUntil ? ' on' : ''}" id="toast" role="status">${Date.now() < toastUntil ? esc(toastMsg) : ''}</div>`;
   if (gate) {
@@ -878,7 +988,7 @@ function render() {
   if (view === 'pos' && !P(pid)) view = 'home';
   const cur = view === 'pos' || view === 'home' ? 'positions' : view;
   const main = view === 'pos' ? vPos() : view === 'moves' ? vMoves() : view === 'seq' ? vSeq() : view === 'dojo' ? vDojo() : view === 'belt' ? vBelt() : vHome();
-  $('#app').innerHTML = main + `<nav class="tabbar" aria-label="Navigation">${tabs.map(([h, l, ic]) => `<button data-act="nav" data-id="${h}"${h === cur ? ' aria-current="page"' : ''}>${ic}<span>${l}</span></button>`).join('')}</nav>` + (sheet ? vSheet() : '') + toastHtml;
+  $('#app').innerHTML = main + `<nav class="tabbar" aria-label="${tr('Navigation')}">${tabs.map(([h, l, ic]) => `<button data-act="nav" data-id="${h}"${h === cur ? ' aria-current="page"' : ''}>${ic}<span>${l}</span></button>`).join('')}</nav>` + (sheet ? vSheet() : '') + toastHtml;
   if (sheet?.kind === 'day') dayTechs();
   if (sheet?.kind === 'move') { usesBox(); const fr = $('#fres'); if (fr) fr.innerHTML = bankResults(sheet.q || ''); }
   if (sheet?.kind === 'pos' && !sheet.id) posResults();
@@ -905,6 +1015,7 @@ app.addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act, id = b.dataset.id;
   if (a !== 'delmove' && a !== 'delpos' && a !== 'logout') delArm = null;
+  if (a === 'lang') { if (id !== lang) { lsSet('bjj-lang', id); location.reload(); } return; }
   if (a === 'local') { mode = 'local'; lsSet('bjj-mode', 'local'); gate = false; render(); return; }
   if (a === 'signup' || a === 'reset') { doAuth(a); return; }
   if (a === 'authopen') { sheet = {kind: 'auth'}; render(); $('#ae')?.focus(); return; }
@@ -926,7 +1037,7 @@ app.addEventListener('click', async e => {
   else if (a === 'close') { sheet = null; render(); }
   else if (a === 'cycle') {
     const m = data.moves.find(x => x.id === id); if (!m) return;
-    m.status = NEXT[m.status]; save(); render(); toast(m.nom + ' : ' + STATUS[m.status].toLowerCase());
+    m.status = NEXT[m.status]; save(); render(); toast(tr('{m} : {s}', {m: nm(m.nom), s: STATUS[m.status].toLowerCase()}));
   }
   else if (a === 'toggle' || a === 'showall') {
     if (a === 'showall') show = {learning: true, want: true, known: true}; else show[id] = !show[id];
@@ -935,17 +1046,17 @@ app.addEventListener('click', async e => {
   }
   else if (a === 'delmove') {
     if (delArm !== id) { delArm = id; render(); return; }
-    data.moves = data.moves.filter(m => m.id !== id); delArm = null; sheet = null; save(); render(); toast('Technique supprimée.');
+    data.moves = data.moves.filter(m => m.id !== id); delArm = null; sheet = null; save(); render(); toast(tr('Technique supprimée.'));
   }
   else if (a === 'delpos') {
     if (delArm !== id) { delArm = id; render(); return; }
-    data.positions = data.positions.filter(p => p.id !== id); delArm = null; save(); nav('positions'); toast('Position supprimée.');
+    data.positions = data.positions.filter(p => p.id !== id); delArm = null; save(); nav('positions'); toast(tr('Position supprimée.'));
   }
   else if (a === 'wk') { weekOff = id === '0' ? 0 : Math.min(0, weekOff + +id); render(); }
   else if (a === 'day') { const e = data.journal[id]; sheet = {kind: 'day', id, techs: e ? e.techs.map(t => ({...t})) : []}; render(); }
   else if (a === 'dayt') {
     const d = [...data.dojo.days]; d[+id] = !d[+id];
-    if (!d.some(Boolean)) { toast('Garde au moins un jour.'); return; }
+    if (!d.some(Boolean)) { toast(tr('Garde au moins un jour.')); return; }
     data.dojo.days = d; save(); render();
     const det = $('.cfg'); if (det) det.open = true;
   }
@@ -954,7 +1065,7 @@ app.addEventListener('click', async e => {
     const src = data.moves.find(x => x.id === id); if (!src) return;
     const cur = $('#ffrom')?.value || sheet.from;
     sheet.pre = {nom: src.nom, type: src.type, gi: src.gi, details: src.details, tips: src.tips, danger: src.danger, video: src.video, to: src.to};
-    sheet.join = src.g || src.id; sheet.joinSrc = src.id; sheet.picked = src.nom + ' (dans ton jeu)'; sheet.q = ''; sheet.from = cur; sheet.extra = [];
+    sheet.join = src.g || src.id; sheet.joinSrc = src.id; sheet.picked = nm(src.nom) + ' (' + tr('Dans mon jeu').toLowerCase() + ')'; sheet.q = ''; sheet.from = cur; sheet.extra = [];
     sheet.uses = new Set(data.moves.filter(x => x.id === src.id || (src.g && x.g === src.g)).map(x => x.from).filter(r => r !== cur));
     render();
   }
@@ -962,36 +1073,36 @@ app.addEventListener('click', async e => {
     const bk = MOVE_BANK[+id]; if (!bk) return;
     const cur = $('#ffrom')?.value || sheet.from;
     sheet.pre = {nom: bk[0], type: bk[1], gi: bk[2], to: bk[4]};
-    sheet.join = null; sheet.picked = bk[0] + ' (banque)'; sheet.q = ''; sheet.from = cur;
+    sheet.join = null; sheet.picked = nm(bk[0]) + ' (' + tr('Banque de techniques').toLowerCase() + ')'; sheet.q = ''; sheet.from = cur;
     sheet.extra = [...new Set([...bk[3], bk[4]].filter(r => r !== 'fin').map(r => r.split(':')[0]).filter(pid2 => !P(pid2)))];
     sheet.uses = new Set(bk[3].filter(r => r !== cur));
     render();
   }
   else if (a === 'pickname') { const n = $('#fm [name=nom]'); n.value = $('#fsearch').value.trim(); $('#fres').innerHTML = ''; n.focus(); }
-  else if (a === 'addbankpos') { ensurePos(id + ':0'); save(); sheet = null; nav(posHash(id + ':' + (P(id).sides.length > 1 ? 1 : 0))); toast('Position ajoutée.'); }
+  else if (a === 'addbankpos') { ensurePos(id + ':0'); save(); sheet = null; nav(posHash(id + ':' + (P(id).sides.length > 1 ? 1 : 0))); toast(tr('Position ajoutée.')); }
   else if (a === 'dpick') { const m = data.moves.find(x => x.id === id); if (m && !sheet.techs.some(t => t.id === m.id)) sheet.techs.push({id: m.id, nom: m.nom}); $('#dfree').value = ''; $('#dres').innerHTML = ''; dayTechs(); }
   else if (a === 'dpickb') { const bk = MOVE_BANK[+id]; if (bk) sheet.techs.push({id: '', nom: bk[0]}); $('#dfree').value = ''; $('#dres').innerHTML = ''; dayTechs(); }
   else if (a === 'dtrm') { sheet.techs.splice(+id, 1); dayTechs(); }
   else if (a === 'dfree') addFree();
   else if (a === 'dayclear') {
     if (delArm !== id) { delArm = id; const keep = sheet.techs; render(); sheet.techs = keep; dayTechs(); return; }
-    delete data.journal[id]; delArm = null; sheet = null; save(id.slice(0, 4)); render(); toast('Journée effacée.');
+    delete data.journal[id]; delArm = null; sheet = null; save(id.slice(0, 4)); render(); toast(tr('Journée effacée.'));
   }
   else if (a === 'reveal') { revShow = true; render(); }
   else if (a === 'nextrev') { lastRev = revRef; revRef = null; revShow = false; render(); }
   else if (a === 'beltc') { data.belt.color = id; data.belt.stripes = Math.min(data.belt.stripes, maxStripes()); save(); render(); }
-  else if (a === 'stripe') { const n = data.belt.stripes + +id; if (n > maxStripes()) { toast(data.belt.color === 'noire' ? '6 degrés au maximum.' : '4 barrettes au maximum (6 degrés pour la noire).'); return; } data.belt.stripes = Math.max(0, n); save(); render(); }
+  else if (a === 'stripe') { const n = data.belt.stripes + +id; if (n > maxStripes()) { toast(tr(data.belt.color === 'noire' ? '6 degrés au maximum.' : '4 barrettes au maximum (6 degrés pour la noire).')); return; } data.belt.stripes = Math.max(0, n); save(); render(); }
   else if (a === 'copy') {
     const txt = JSON.stringify(data), io = $('#io'); io.value = txt;
-    try { await navigator.clipboard.writeText(txt); toast('Données copiées.'); }
-    catch (_) { io.select(); toast('Sélectionne le texte et copie-le à la main.'); }
+    try { await navigator.clipboard.writeText(txt); toast(tr('Données copiées.')); }
+    catch (_) { io.select(); toast(tr('Sélectionne le texte et copie-le à la main.')); }
   }
   else if (a === 'import') {
     try {
       const d = normalize(JSON.parse($('#io').value));
       if (!d.positions.length) throw 0;
-      data = d; save('all'); render(); toast('Sauvegarde restaurée.');
-    } catch (_) { toast('Texte invalide : colle une sauvegarde copiée ici.'); }
+      data = d; save('all'); render(); toast(tr('Sauvegarde restaurée.'));
+    } catch (_) { toast(tr('Texte invalide : colle une sauvegarde copiée ici.')); }
   }
 });
 app.addEventListener('input', e => {
@@ -1010,17 +1121,17 @@ app.addEventListener('submit', e => {
   const f = new FormData(e.target), v = k => String(f.get(k) || '').trim();
   if (e.target.id === 'fa') { doAuth('login'); return; }
   if (e.target.id === 'fm') {
-    const nm = {nom: v('nom'), from: v('from'), to: v('to'), type: v('type'), gi: v('gi') || 'both', status: v('status') || 'learning', details: v('details'), tips: v('tips'), danger: v('danger'), video: v('video')};
-    if (!nm.nom) return;
-    if (nm.to === nm.from) { toast('L\'arrivée doit être différente du départ.'); return; }
+    const nv = {nom: v('nom'), from: v('from'), to: v('to'), type: v('type'), gi: v('gi') || 'both', status: v('status') || 'learning', details: v('details'), tips: v('tips'), danger: v('danger'), video: v('video')};
+    if (!nv.nom) return;
+    if (nv.to === nv.from) { toast(tr('L\'arrivée doit être différente du départ.')); return; }
     let m = sheet.id && data.moves.find(x => x.id === sheet.id);
     const g0 = m?.g || sheet.join || '';
-    if (data.moves.some(x => x !== m && x.from === nm.from && norm(x.nom) === norm(nm.nom))) { toast(nm.nom + ' existe déjà depuis ' + refLabel(nm.from) + '.'); return; }
-    ensurePos(nm.from); ensurePos(nm.to);
-    const shared = {nom: nm.nom, type: nm.type, gi: nm.gi, details: nm.details, tips: nm.tips, danger: nm.danger, video: nm.video};
-    const uses = [...sheet.uses].filter(r => r !== nm.from);
+    if (data.moves.some(x => x !== m && x.from === nv.from && (norm(x.nom) === norm(nv.nom) || norm(tn(x.nom)) === norm(nv.nom)))) { toast(tr('{m} existe déjà depuis {p}.', {m: nv.nom, p: refLabel(nv.from)})); return; }
+    ensurePos(nv.from); ensurePos(nv.to);
+    const shared = {nom: nv.nom, type: nv.type, gi: nv.gi, details: nv.details, tips: nv.tips, danger: nv.danger, video: nv.video};
+    const uses = [...sheet.uses].filter(r => r !== nv.from);
     let g = g0 || (uses.length ? uid('g') : '');
-    if (m) Object.assign(m, nm, {g}); else { m = {id: uid('m'), ...nm, g}; data.moves.push(m); }
+    if (m) Object.assign(m, nv, {g}); else { m = {id: uid('m'), ...nv, g}; data.moves.push(m); }
     if (sheet.joinSrc) { const src = data.moves.find(x => x.id === sheet.joinSrc); if (src && !src.g) src.g = g; }
     let added = 0, removed = 0;
     if (g) {
@@ -1029,33 +1140,33 @@ app.addEventListener('submit', e => {
       removed = before - data.moves.length;
       for (const r of uses) {
         if (data.moves.some(x => x.g === g && x.from === r)) continue;
-        const twin = data.moves.find(x => x.from === r && norm(x.nom) === norm(nm.nom));
+        const twin = data.moves.find(x => x.from === r && norm(x.nom) === norm(nv.nom));
         if (twin) { twin.g = g; continue; }
-        const t = nm.to === 'fin' ? 'fin' : nm.to;
+        const t = nv.to === 'fin' ? 'fin' : nv.to;
         if (t === r) continue;
         ensurePos(r); ensurePos(t);
-        data.moves.push({id: uid('m'), ...shared, from: r, to: t, status: nm.status, g}); added++;
+        data.moves.push({id: uid('m'), ...shared, from: r, to: t, status: nv.status, g}); added++;
       }
       for (const x of data.moves) if (x.g === g) Object.assign(x, shared);
     }
-    save(); toast((sheet.id ? 'Technique enregistrée' : 'Technique ajoutée') + (added ? ' · ' + pl(added, 'position') + ' reliée' + (added > 1 ? 's' : '') : '') + (removed ? ' · retirée de ' + pl(removed, 'position') : '') + '.');
+    save(); toast(tr(sheet.id ? 'Technique enregistrée' : 'Technique ajoutée') + (added ? ' · ' + pl(added, 'position') + tr(added > 1 ? ' reliées' : ' reliée') : '') + (removed ? tr(' · retirée de {n}', {n: pl(removed, 'position')}) : '') + '.');
     sheet = null;
-    if (view === 'pos' && nm.from === pid + ':' + side) render(); else if (view === 'pos' || view === 'home') nav(posHash(nm.from)); else render();
+    if (view === 'pos' && nv.from === pid + ':' + side) render(); else if (view === 'pos' || view === 'home') nav(posHash(nv.from)); else render();
   } else if (e.target.id === 'fd') {
     const k = sheet.id, ent = {techs: sheet.techs.slice(), feel: v('feel'), good: v('good'), bad: v('bad')};
     const pending = $('#dfree').value.trim(); if (pending) ent.techs.push({id: '', nom: pending});
     if (ent.techs.length || ent.feel || ent.good || ent.bad) data.journal[k] = ent; else delete data.journal[k];
-    sheet = null; save(k.slice(0, 4)); render(); toast('Journée enregistrée.');
+    sheet = null; save(k.slice(0, 4)); render(); toast(tr('Journée enregistrée.'));
   } else if (e.target.id === 'fp') {
     const nom = v('nom'), s0 = v('s0'), s1 = v('s1');
     if (!nom || !s0) return;
     const p = sheet.id && P(sheet.id);
     if (p) {
-      if (!s1 && p.sides.length > 1 && data.moves.some(m => m.from === p.id + ':1' || m.to === p.id + ':1')) { toast('Des techniques utilisent le deuxième côté : garde-le.'); return; }
+      if (!s1 && p.sides.length > 1 && data.moves.some(m => m.from === p.id + ':1' || m.to === p.id + ':1')) { toast(tr('Des techniques utilisent le deuxième côté : garde-le.')); return; }
       p.nom = nom; p.sides = s1 ? [s0, s1] : [s0];
       save(); sheet = null; if (view === 'pos') { side = Math.min(side, p.sides.length - 1); } render();
     } else {
-      if (data.positions.some(x => x.nom.toLowerCase() === nom.toLowerCase())) { toast('Cette position existe déjà.'); return; }
+      if (data.positions.some(x => norm(x.nom) === norm(nom) || norm(nm(x.nom)) === norm(nom))) { toast(tr('Cette position existe déjà.')); return; }
       const np = {id: uid('p'), nom, sides: s1 ? [s0, s1] : [s0]};
       data.positions.push(np); save(); sheet = null; nav(posHash(np.id + ':0'));
     }
