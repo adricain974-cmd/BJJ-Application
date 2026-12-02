@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plan de jeu BJJ</title>
 <meta name="theme-color" content="#1c1d20"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="BJJ"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -22,15 +22,15 @@ window.FIREBASE_CONFIG = {
 /* VOICE: carnet de tatami personnel, calme, sombre, précis
    IDEA: une appli de poche qu'on consulte entre deux rounds
    PICTURE: le disque dessus/dessous d'où partent les flèches vers les positions suivantes
-   COLOUR and TYPE: anthracite, crème kimono, bleu des flèches, rouge des soumissions ; Source Serif 4 + Figtree
+   COLOUR and TYPE: tatami de nuit, crème kimono, accent = couleur de ta ceinture, rouge des soumissions ; Barlow Condensed + Figtree
    LAYOUT: colonne mobile centrée, barre d'actions en haut, onglets flottants en bas */
-:root{color-scheme:dark;--bg:#1c1d20;--panel:#26282c;--panel2:#303237;--ink:#f2ede3;--mute:#a8a49b;--line:#3b3e44;--blue:#8fb3e8;--red:#d24a36}
+:root{color-scheme:dark;--bg:#111214;--panel:#1a1c1f;--panel2:#24272b;--ink:#f4efe6;--mute:#9c978d;--line:#2f3237;--acc:#d9b26a;--blue:var(--acc);--red:#d6402c;--belt:linear-gradient(90deg,#f4efe6 0 70%,#0d0e10 70% 100%)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.ser{font-family:"Source Serif 4",Georgia,serif;font-weight:700;line-height:1.04;margin:0;text-wrap:balance}
+.ser{font-family:"Barlow Condensed",Figtree,sans-serif;font-weight:700;line-height:1.04;margin:0;text-wrap:balance}
 .page{max-width:760px;margin:0 auto;padding:8px max(5vw,18px) 130px}
 .bar{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 75%,rgba(28,29,32,0))}
 .bar>div{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px max(5vw,14px) 14px}
@@ -53,12 +53,12 @@ h2.ser{font-size:28px}
 .hub svg{width:100%;height:100%;display:block}
 .fin{padding-left:26px}
 .finb{background:none;border:0;text-align:left;padding:6px 0}
-.finb i{display:block;font-family:"Source Serif 4",serif;color:var(--mute);font-size:17px}
+.finb i{display:block;font-family:"Barlow Condensed",sans-serif;color:var(--mute);font-size:17px}
 .finb b{font-size:17px;font-weight:600;line-height:1.2;display:block}
 .dests{display:flex;flex-wrap:wrap;justify-content:center;gap:30px 10px;margin-top:68px;position:relative}
 .dest{flex:1 1 100px;max-width:200px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;gap:8px}
 .dname{background:none;border:0;font-weight:600;font-size:17px;line-height:1.25;padding:2px 4px;overflow-wrap:anywhere}
-.wl{font-family:"Source Serif 4",serif;font-style:italic;color:var(--mute);font-size:15px;margin-top:-8px}
+.wl{font-family:"Barlow Condensed",sans-serif;font-style:italic;color:var(--mute);font-size:15px;margin-top:-8px}
 .dcard{width:100%;min-height:66px;border:2px solid #5d6067;border-radius:14px;background:var(--panel);padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .dcard b{font-size:18px;font-weight:600;line-height:1.15}.dcard span{color:var(--mute);font-size:15px}
 .st-want .dcard{border-style:dashed}.st-known .dcard{border-color:var(--ink)}
@@ -119,7 +119,7 @@ label.f>input,label.f>select,label.f>textarea{margin-top:6px}
 .step b{font-size:22px;min-width:2ch;text-align:center}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 .stat{background:var(--panel2);border-radius:14px;padding:14px}
-.stat b{display:block;font-size:30px;font-family:"Source Serif 4",serif;line-height:1.1}
+.stat b{display:block;font-size:30px;font-family:"Barlow Condensed",sans-serif;line-height:1.1}
 .stat span{color:var(--mute);font-size:14px;display:flex;align-items:center;gap:6px}
 .stat svg{width:16px;height:16px}
 .meter{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--panel2);margin-top:14px}
@@ -203,6 +203,51 @@ details.uses summary{cursor:pointer;font-weight:600;font-size:15px;min-height:44
 .sync{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:15px;color:var(--mute)}
 .sync i{width:10px;height:10px;border-radius:50%;background:#6cc08b;flex:none}
 .sync.off i{background:#e6a04a}.sync.err i{background:var(--red)}
+/* ===== Thème « tatami de nuit » ===== */
+body{background-color:var(--bg);background-image:
+  radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 60%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 2px,transparent 2px 14px),
+  repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 7px);
+  background-attachment:fixed}
+.bar{background:linear-gradient(var(--bg) 70%,rgba(17,18,20,0))}
+.ser{letter-spacing:.005em}
+h1.ser{font-size:clamp(42px,12vw,62px);overflow-wrap:anywhere;font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:.01em;margin-bottom:22px;position:relative;padding-bottom:18px}
+h1.ser::after{content:"";position:absolute;left:0;bottom:0;width:84px;height:9px;border-radius:2px;background:var(--belt);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 2px 8px rgba(0,0,0,.5)}
+.hhead h1.ser{margin-bottom:10px}
+.hhead>div{flex:1;min-width:0}.hhead>.ib{align-self:center}
+h2.ser{font-size:30px;font-weight:700}
+.pch h2{font-size:27px}
+.eyebrow{color:var(--acc);letter-spacing:.22em;font-size:12px;font-weight:700}
+.eyebrow::before{content:"";display:inline-block;width:18px;height:2px;background:var(--acc);vertical-align:middle;margin-right:10px;border-radius:2px}
+.sec,.pcard,.day,.chain,.beltfig{background-color:var(--panel);background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1.2px),linear-gradient(160deg,rgba(255,255,255,.025),transparent 40%);background-size:5px 5px,100% 100%;border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(0,0,0,.9)}
+.pcard{border-left:4px solid var(--acc)}
+.pcs button,.stat,.bitem{background:var(--panel2);border-color:var(--line)}
+.pcs button:hover,.bitem:hover{border-color:var(--acc)}
+.pcs b{color:var(--acc)}
+.stat b{font-size:38px;font-weight:800}
+.rule{height:4px}
+.sech span{font-size:15px;letter-spacing:.04em}
+.rmain b{font-size:19px}
+.btn{background:var(--ink);color:#111214;letter-spacing:.02em;box-shadow:0 6px 18px -10px rgba(244,239,230,.6)}
+.btn.ghost{box-shadow:none}
+.seg button[aria-pressed=true]{background:var(--acc);color:#111214}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#111214}
+.dcard{border-color:#4a4d54;background:var(--panel2)}
+.st-known .dcard{border-color:var(--ink)}
+.tabbar{background:rgba(22,23,26,.92);border:1px solid var(--line);box-shadow:0 18px 40px -12px rgba(0,0,0,.95)}
+.tabbar button{position:relative;color:var(--mute);letter-spacing:.02em}
+.tabbar button[aria-current=page]{background:none;color:var(--ink)}
+.tabbar button[aria-current=page] svg{color:var(--acc)}
+.tabbar button[aria-current=page]::after{content:"";position:absolute;bottom:6px;width:26px;height:5px;border-radius:2px;background:var(--belt);box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+.beltfig{padding:26px 18px}
+.day.today{box-shadow:0 0 0 1px var(--acc),0 10px 30px -18px rgba(0,0,0,.9)}
+.tag{background:color-mix(in srgb,var(--acc) 15%,transparent)}
+.sheet{background:var(--panel);border-top:3px solid var(--acc)}
+.toast{background:var(--acc);color:#111214}
+.gate{position:relative}
+.gate h1.ser{font-size:clamp(52px,15vw,72px)}
+.gbelt{margin:0 -22px 26px;transform:rotate(-4deg)}
+.gbelt svg{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
 @media(max-width:440px){.hub{width:118px;height:118px}.fin{padding-left:18px}.finb b{font-size:16px}}@media(max-width:380px){.seg button{padding:0 16px}}
 </style></head><body><div id="app"></div>
 <script>
@@ -289,7 +334,7 @@ const PT = {
   'L\'arrivée doit être différente du départ.': 'A chegada deve ser diferente do início.', '{m} existe déjà depuis {p}.': '{m} já existe a partir de {p}.',
   'Technique enregistrée': 'Técnica salva', 'Technique ajoutée': 'Técnica adicionada', ' reliée': ' ligada', ' reliées': ' ligadas', ' · retirée de {n}': ' · removida de {n}',
   'Journée enregistrée.': 'Dia salvo.', 'Des techniques utilisent le deuxième côté : garde-le.': 'Há técnicas usando o segundo lado: mantenha-o.', 'Cette position existe déjà.': 'Esta posição já existe.',
-  'Langue': 'Idioma', 'Changer la langue recharge l\'appli. Tes données ne changent pas.': 'Mudar o idioma recarrega o app. Seus dados não mudam.',
+  'Langue': 'Idioma', '+ Nouvelle position…': '+ Nova posição…', 'Choisir dans la banque': 'Escolher no banco', 'Position personnalisée…': 'Posição personalizada…', 'Indique le nom et le premier côté.': 'Informe o nome e o primeiro lado.', 'Choisis une position.': 'Escolha uma posição.', 'Choisis la nouvelle position ou annule.': 'Escolha a nova posição ou cancele.', 'Choisir parmi {n}…': 'Escolher entre {n}…', 'Possibles depuis {p}': 'Possíveis a partir de {p}', 'Choisis une suggestion ou cherche dans la banque. Sinon, remplis la fiche pour la créer.': 'Escolha uma sugestão ou busque no banco. Se não achar, preencha a ficha para criá-la.', 'Changer la langue recharge l\'appli. Tes données ne changent pas.': 'Mudar o idioma recarrega o app. Seus dados não mudam.',
   'Lecture seule : tes modifications ne sont pas enregistrées.': 'Somente leitura: suas alterações não são salvas.'
 };
 /* Noms des positions, côtés, types et techniques de départ (gardés en français dans les données) */
@@ -311,6 +356,169 @@ const NM = {
   'Monter en montada': 'Subir para a montada', 'Passage en nord-sud': 'Transição para norte-sul', 'Passage en kesa gatame': 'Transição para kesa gatame', 'Tirer la garde': 'Puxar para a guarda',
   'Relevé technique': 'Levantada técnica', 'Entrée en crucifix': 'Entrada no crucifixo', 'Upa (pont)': 'Upa (ponte)', 'Sortie coude-genou': 'Saída cotovelo-joelho', 'Récupération de garde': 'Reposição de guarda',
   'Sortie de dos': 'Saída das costas', 'Double leg': 'Baiana (double leg)',
+  "Quart de garde": "Quarter guard",
+  "Garde haute": "Guarda alta",
+  "Garde K": "Guarda K",
+  "Garde assise": "Guarda sentada",
+  "Garde araignée-lasso": "Guarda aranha-laço",
+  "Garde worm": "Guarda worm",
+  "Garde lapel": "Guarda de lapela",
+  "Garde octopus": "Guarda polvo",
+  "Tibia contre tibia": "Canela com canela",
+  "Demi-papillon": "Meia-borboleta",
+  "Garde inversée": "Guarda invertida",
+  "Ashi garami extérieur": "Ashi garami externo",
+  "Contrôle leg drag": "Controle do leg drag",
+  "Montada haute": "Montada alta",
+  "Montada technique": "Montada técnica",
+  "Montada inversée": "Montada invertida",
+  "Kesa gatame inversé": "Kesa gatame invertido",
+  "Étranglement au col depuis le dos": "Estrangulamento de gola pelas costas",
+  "Étranglement à la lapelle": "Estrangulamento de lapela",
+  "Clock choke": "Relógio",
+  "Étranglement nord-sud": "Estrangulamento norte-sul",
+  "Peruvian necktie": "Gravata peruana",
+  "Japanese necktie": "Gravata japonesa",
+  "Guillotine high elbow": "Guilhotina de cotovelo alto",
+  "Guillotine bras dedans": "Guilhotina com braço",
+  "Triangle inversé": "Triângulo invertido",
+  "Triangle de bras depuis la montada": "Katagatame da montada",
+  "Armlock inversé": "Chave de braço invertida",
+  "Armlock depuis le crucifix": "Chave de braço no crucifixo",
+  "Armlock depuis la montada technique": "Chave de braço da montada técnica",
+  "Étranglement depuis le crucifix": "Estrangulamento no crucifixo",
+  "Bicep slicer": "Chave de bíceps",
+  "Calf slicer": "Chave de panturrilha",
+  "Electric chair": "Cadeira elétrica",
+  "Heel hook inversé": "Chave de calcanhar invertida",
+  "Clé de cheville depuis l'ashi extérieur": "Chave de pé do ashi externo",
+  "Kneebar depuis le saddle": "Chave de joelho do saddle",
+  "Kimura depuis le dos": "Kimura pelas costas",
+  "Kimura depuis la garde haute": "Kimura da guarda alta",
+  "Omoplata depuis la rubber guard": "Omoplata da rubber guard",
+  "Gogoplata depuis la rubber guard": "Gogoplata da rubber guard",
+  "Triangle depuis la garde haute": "Triângulo da guarda alta",
+  "Armlock depuis la garde haute": "Chave de braço da guarda alta",
+  "Étranglement Ezekiel depuis le dos": "Ezequiel pelas costas",
+  "Choke de la tortue (seat belt)": "Mata-leão na tartaruga",
+  "Darce depuis le front headlock": "D'arce do front headlock",
+  "Anaconda depuis le front headlock": "Anaconda do front headlock",
+  "Kimura depuis le nord-sud": "Kimura do norte-sul",
+  "Americana depuis la garde": "Americana da guarda",
+  "Armlock depuis le kesa": "Chave de braço do kesa",
+  "Étranglement au revers depuis la montada": "Estrangulamento de gola na montada",
+  "Pressure choke (étouffement)": "Estrangulamento de pressão",
+  "Calf slicer depuis le truck": "Chave de panturrilha do truck",
+  "Balayage cheville": "Raspagem de tornozelo",
+  "Balayage par-dessus la tête": "Raspagem por cima da cabeça",
+  "Balayage faucille": "Raspagem foice",
+  "Balayage poussée du genou": "Raspagem empurrando o joelho",
+  "Balayage garde Z": "Raspagem da guarda Z",
+  "Balayage underhook": "Raspagem com underhook",
+  "Balayage du lockdown": "Raspagem do lockdown",
+  "Balayage demi-papillon": "Raspagem de meia-borboleta",
+  "Balayage single leg X": "Raspagem da single leg X",
+  "Balayage 50/50": "Raspagem da 50/50",
+  "Balayage tornado": "Raspagem tornado",
+  "Balayage araignée-lasso": "Raspagem aranha-laço",
+  "Balayage worm": "Raspagem da guarda worm",
+  "Balayage lapel": "Raspagem da guarda de lapela",
+  "Balayage omoplata": "Raspagem de omoplata",
+  "Balayage triangle": "Raspagem do triângulo",
+  "Balayage kimura": "Raspagem de kimura",
+  "Balayage pied sur la hanche": "Raspagem com pé no quadril",
+  "Balayage garde K": "Raspagem da guarda K",
+  "Balayage garde inversée": "Raspagem da guarda invertida",
+  "Balayage quart de garde": "Raspagem da quarter guard",
+  "Balayage de la garde X (déséquilibre arrière)": "Raspagem da guarda X para trás",
+  "Balayage col-manche (tomoe)": "Raspagem gola e manga por cima",
+  "Balayage DLR inversée": "Raspagem da De La Riva invertida",
+  "Balayage du tibia": "Raspagem canela com canela",
+  "Balayage pendule depuis l'araignée": "Raspagem de pêndulo da aranha",
+  "Passage body lock": "Passagem com body lock",
+  "Passage depuis HQ": "Passagem a partir do HQ",
+  "Passage en pression demi-garde": "Passagem de pressão na meia-guarda",
+  "Passage en montada depuis la demi-garde": "Passagem para a montada",
+  "Passage de la garde lasso": "Passagem da guarda laço",
+  "Passage de la quart de garde": "Passagem da quarter guard",
+  "Finir le leg drag": "Finalizar o leg drag",
+  "Sortir du lockdown": "Sair do lockdown",
+  "Passage de la demi-garde profonde": "Passagem da meia-guarda profunda",
+  "Passage de la garde papillon (sprawl)": "Passagem da guarda borboleta",
+  "Passage de la garde araignée": "Passagem da guarda aranha",
+  "Passage de la garde X": "Passagem da guarda X",
+  "Passage de la garde worm": "Passagem da guarda worm",
+  "Passage de la garde col-manche": "Passagem da gola e manga",
+  "Passage de la garde Z (cross knee)": "Passagem da guarda Z",
+  "Passage de la garde K": "Passagem da guarda K",
+  "Passage du dogfight": "Passagem do dogfight",
+  "Passage à genoux (combat base)": "Passagem de joelhos",
+  "Passage par-dessus les jambes (float)": "Passagem por cima das pernas",
+  "Passage depuis le leg drag vers le dos": "Do leg drag para as costas",
+  "Prise de dos depuis le front headlock": "Pegar as costas do front headlock",
+  "Prise de dos depuis le truck": "Pegar as costas do truck",
+  "Prise de dos quand il se retourne": "Pegar as costas quando ele vira",
+  "Prise de dos depuis l'octopus": "Pegar as costas da guarda polvo",
+  "Prise de dos depuis le crucifix": "Pegar as costas do crucifixo",
+  "Prise de dos depuis la garde X": "Pegar as costas da guarda X",
+  "Prise de dos depuis la demi-garde": "Pegar as costas da meia-guarda",
+  "Prise de dos depuis le kimura trap": "Pegar as costas com kimura trap",
+  "Se mettre en tortue": "Virar para a tartaruga",
+  "Sortie du kesa gatame": "Saída do kesa gatame",
+  "Sortie du nord-sud": "Saída do norte-sul",
+  "Sortie du crucifix": "Saída do crucifixo",
+  "Heel slip (sortie des clés de jambes)": "Heel slip (saída das chaves de pé)",
+  "Sortie de la montada haute": "Saída da montada alta",
+  "Sortie de la montada S": "Saída da montada S",
+  "Sortie du truck": "Saída do truck",
+  "Sortie du body lock": "Saída do body lock",
+  "Sortie du contrôle latéral en garde (frames)": "Reposição de guarda com enquadramento",
+  "Sortie de la montada (talon)": "Saída da montada (arrastando o calcanhar)",
+  "Sortie du genou sur le ventre": "Saída do joelho na barriga",
+  "Défense de triangle (posture)": "Defesa de triângulo",
+  "Défense de guillotine": "Defesa de guilhotina",
+  "Passage en montada technique": "Transição para a montada técnica",
+  "Monter en montada haute": "Subir a montada",
+  "Passage en kesa inversé": "Transição para o kesa invertido",
+  "Passage en montada inversée": "Transição para a montada invertida",
+  "Crucifix depuis le contrôle latéral": "Crucifixo a partir dos cem quilos",
+  "Entrée en truck": "Entrada no truck",
+  "Entrée en saddle": "Entrada no saddle",
+  "Entrée en ashi garami": "Entrada no ashi garami",
+  "Entrée en ashi extérieur": "Entrada no ashi garami externo",
+  "Entrée en cross ashi": "Entrada no cross ashi",
+  "Entrée en 50/50": "Entrada na 50/50",
+  "Entrée en garde X": "Entrada na guarda X",
+  "Entrée en single leg X": "Entrada na single leg X",
+  "Entrée en De La Riva": "Entrada na De La Riva",
+  "Entrée en DLR inversée": "Entrada na De La Riva invertida",
+  "Entrée en garde araignée": "Entrada na guarda aranha",
+  "Entrée en garde lasso": "Entrada na guarda laço",
+  "Entrée en araignée-lasso": "Entrada na aranha-laço",
+  "Entrée en garde worm": "Entrada na guarda worm",
+  "Entrée en garde lapel": "Entrada na guarda de lapela",
+  "Entrée en col-manche": "Entrada na gola e manga",
+  "Entrée en demi-garde profonde": "Entrada na meia-guarda profunda",
+  "Entrée en lockdown": "Entrada no lockdown",
+  "Prendre l'underhook (dogfight)": "Pegar o underhook (dogfight)",
+  "Entrée en demi-papillon": "Entrada na meia-borboleta",
+  "Entrée en quart de garde": "Entrada na quarter guard",
+  "Garde haute (casser la posture)": "Subir a guarda",
+  "Entrée en rubber guard": "Entrada na rubber guard",
+  "Entrée en garde K": "Entrada na guarda K",
+  "Inversion": "Inversão",
+  "Entrée en octopus": "Entrada na guarda polvo",
+  "Tibia contre tibia": "Canela com canela",
+  "S'asseoir (garde assise)": "Sentar (guarda sentada)",
+  "Prise du leg drag": "Pegada do leg drag",
+  "Entrée en HQ": "Entrada no HQ",
+  "Entrée en body lock": "Entrada no body lock",
+  "Entrée en clinch": "Entrada no clinch",
+  "Tirer la garde en De La Riva": "Puxar para a De La Riva",
+  "Tirer la garde papillon": "Puxar para a borboleta",
+  "Body lock takedown": "Queda com body lock",
+  "Snap down en tortue": "Snap down para a tartaruga",
+  "Balayage John Wayne": "Raspagem John Wayne",
   'Exemple : remplace-le par ta version vue en cours.': 'Exemplo: substitua pela versão que você viu na aula.'
 };
 /* Pluriels portugais : mot français → [singulier, pluriel] */
@@ -332,26 +540,41 @@ const DEFAULT = {v: 2, belt: {color: 'blanche', stripes: 0}, dojo: {days: [true,
     {id: 'debout', nom: 'Debout', sides: S('Debout')},
     {id: 'garde-fermee', nom: 'Garde fermée', sides: S('Dessus', 'Dessous')},
     {id: 'garde-ouverte', nom: 'Garde ouverte', sides: S('Dessus', 'Dessous')},
-    {id: 'papillon', nom: 'Garde papillon', sides: S('Dessus', 'Dessous')},
     {id: 'demi-garde', nom: 'Demi-garde', sides: S('Dessus', 'Dessous')},
     {id: 'cote', nom: 'Contrôle latéral', sides: S('Dessus', 'Dessous')},
-    {id: 'genou-ventre', nom: 'Genou sur le ventre', sides: S('Dessus', 'Dessous')},
     {id: 'montada', nom: 'Montada', sides: S('Dessus', 'Dessous')},
     {id: 'dos', nom: 'Contrôle du dos', sides: S('Attaque', 'Défense')},
     {id: 'tortue', nom: 'Tortue', sides: S('Attaque', 'Défense')}],
+  /* Bases du 1er mois de ceinture blanche : tout est « à apprendre » au départ */
   moves: [
-    {id: 'm1', nom: 'Balayage ciseaux', from: 'garde-fermee:1', to: 'montada:0', type: 'Balayage', status: 'learning', details: 'Exemple : remplace-le par ta version vue en cours.', video: ''},
-    {id: 'm2', nom: 'Armlock', from: 'garde-fermee:1', to: 'fin', type: 'Soumission', status: 'learning', details: '', video: ''},
-    {id: 'm3', nom: 'Kimura', from: 'garde-fermee:1', to: 'fin', type: 'Soumission', status: 'want', details: '', video: ''},
-    {id: 'm4', nom: 'Upa (pont)', from: 'montada:1', to: 'garde-fermee:0', type: 'Sortie', status: 'learning', details: '', video: ''},
-    {id: 'm5', nom: 'Toreando', from: 'garde-ouverte:0', to: 'cote:0', type: 'Passage de garde', status: 'want', details: '', video: ''},
-    {id: 'm6', nom: 'Balayage papillon', from: 'papillon:1', to: 'montada:0', type: 'Balayage', status: 'learning', details: '', video: ''},
-    {id: 'm7', nom: 'Arm drag', from: 'papillon:1', to: 'dos:0', type: 'Prise de dos', status: 'want', details: '', video: ''},
-    {id: 'm8', nom: 'Étranglement arrière', from: 'dos:0', to: 'fin', type: 'Soumission', status: 'learning', details: '', video: ''}]};
+    ['d1', 'Tirer la garde', 'debout:0', 'garde-fermee:1', 'Transition'],
+    ['d2', 'Relevé technique', 'garde-ouverte:1', 'debout:0', 'Transition'],
+    ['d3', 'Balayage ciseaux', 'garde-fermee:1', 'montada:0', 'Balayage'],
+    ['d4', 'Hip bump', 'garde-fermee:1', 'montada:0', 'Balayage'],
+    ['d5', 'Armlock', 'garde-fermee:1', 'fin', 'Soumission'],
+    ['d6', 'Kimura', 'garde-fermee:1', 'fin', 'Soumission'],
+    ['d7', 'Triangle', 'garde-fermee:1', 'fin', 'Soumission'],
+    ['d8', 'Étranglement croisé', 'garde-fermee:1', 'fin', 'Soumission', 'gi'],
+    ['d9', 'Ouverture de garde à genoux', 'garde-fermee:0', 'garde-ouverte:0', 'Transition'],
+    ['d10', 'Toreando', 'garde-ouverte:0', 'cote:0', 'Passage de garde'],
+    ['d11', 'Knee cut', 'demi-garde:0', 'cote:0', 'Passage de garde'],
+    ['d12', 'Old school sweep', 'demi-garde:1', 'demi-garde:0', 'Balayage'],
+    ['d13', 'Monter en montada', 'cote:0', 'montada:0', 'Transition'],
+    ['d14', 'Americana', 'cote:0', 'fin', 'Soumission'],
+    ['d15', 'Récupération de garde', 'cote:1', 'garde-ouverte:1', 'Sortie'],
+    ['d16', 'Sortie coude-genou', 'cote:1', 'demi-garde:1', 'Sortie'],
+    ['d17', 'Americana', 'montada:0', 'fin', 'Soumission'],
+    ['d18', 'Armlock', 'montada:0', 'fin', 'Soumission'],
+    ['d19', 'Upa (pont)', 'montada:1', 'garde-fermee:0', 'Sortie'],
+    ['d20', 'Sortie coude-genou', 'montada:1', 'demi-garde:1', 'Sortie'],
+    ['d21', 'Étranglement arrière', 'dos:0', 'fin', 'Soumission'],
+    ['d22', 'Sortie de dos', 'dos:1', 'demi-garde:0', 'Sortie'],
+    ['d23', 'Prise de dos depuis la tortue', 'tortue:0', 'dos:0', 'Prise de dos']
+  ].map(([id, nom, from, to, type, gi]) => ({id, nom, from, to, type, status: 'want', gi: gi || 'both', details: id === 'd3' ? 'Exemple : remplace-le par ta version vue en cours.' : '', video: '', g: ['d5', 'd18'].includes(id) ? 'gdarm' : ['d14', 'd17'].includes(id) ? 'gdame' : ['d16', 'd20'].includes(id) ? 'gdce' : ''}))};
 
 
 /* Banques de départ : positions [id, nom, côté 1, côté 2] et techniques [nom, type, gi, départs, arrivée, autres noms] */
-const POS_BANK = [['debout','Debout','Debout'],['garde-fermee','Garde fermée','Dessus','Dessous'],['garde-ouverte','Garde ouverte','Dessus','Dessous'],['papillon','Garde papillon','Dessus','Dessous'],['demi-garde','Demi-garde','Dessus','Dessous'],['demi-garde-profonde','Demi-garde profonde','Dessus','Dessous'],['garde-z','Garde Z (knee shield)','Dessus','Dessous'],['dlr','Garde De La Riva','Dessus','Dessous'],['dlr-inversee','De La Riva inversée','Dessus','Dessous'],['araignee','Garde araignée','Dessus','Dessous'],['lasso','Garde lasso','Dessus','Dessous'],['collier-manche','Garde col-manche','Dessus','Dessous'],['garde-x','Garde X','Dessus','Dessous'],['slx','Single Leg X','Dessus','Dessous'],['cinquante','Garde 50/50','Attaque','Défense'],['ashi','Ashi garami','Attaque','Défense'],['cote','Contrôle latéral','Dessus','Dessous'],['kesa','Kesa gatame','Dessus','Dessous'],['nord-sud','Nord-sud','Dessus','Dessous'],['genou-ventre','Genou sur le ventre','Dessus','Dessous'],['montada','Montada','Dessus','Dessous'],['montada-s','Montada S','Dessus','Dessous'],['crucifix','Crucifix','Attaque','Défense'],['dos','Contrôle du dos','Attaque','Défense'],['tortue','Tortue','Attaque','Défense']];
+const POS_BANK = [['debout','Debout','Debout'],['garde-fermee','Garde fermée','Dessus','Dessous'],['garde-ouverte','Garde ouverte','Dessus','Dessous'],['papillon','Garde papillon','Dessus','Dessous'],['demi-garde','Demi-garde','Dessus','Dessous'],['demi-garde-profonde','Demi-garde profonde','Dessus','Dessous'],['garde-z','Garde Z (knee shield)','Dessus','Dessous'],['dlr','Garde De La Riva','Dessus','Dessous'],['dlr-inversee','De La Riva inversée','Dessus','Dessous'],['araignee','Garde araignée','Dessus','Dessous'],['lasso','Garde lasso','Dessus','Dessous'],['collier-manche','Garde col-manche','Dessus','Dessous'],['garde-x','Garde X','Dessus','Dessous'],['slx','Single Leg X','Dessus','Dessous'],['cinquante','Garde 50/50','Attaque','Défense'],['ashi','Ashi garami','Attaque','Défense'],['cote','Contrôle latéral','Dessus','Dessous'],['kesa','Kesa gatame','Dessus','Dessous'],['nord-sud','Nord-sud','Dessus','Dessous'],['genou-ventre','Genou sur le ventre','Dessus','Dessous'],['montada','Montada','Dessus','Dessous'],['montada-s','Montada S','Dessus','Dessous'],['crucifix','Crucifix','Attaque','Défense'],['dos','Contrôle du dos','Attaque','Défense'],['tortue','Tortue','Attaque','Défense'],["quart-garde", "Quart de garde", "Dessus", "Dessous"],["garde-haute", "Garde haute", "Dessus", "Dessous"],["rubber", "Rubber guard", "Dessus", "Dessous"],["garde-k", "Garde K", "Dessus", "Dessous"],["garde-assise", "Garde assise", "Dessus", "Dessous"],["araignee-lasso", "Garde araignée-lasso", "Dessus", "Dessous"],["worm", "Garde worm", "Dessus", "Dessous"],["lapel", "Garde lapel", "Dessus", "Dessous"],["octopus", "Garde octopus", "Dessus", "Dessous"],["tibia", "Tibia contre tibia", "Dessus", "Dessous"],["demi-papillon", "Demi-papillon", "Dessus", "Dessous"],["dogfight", "Dogfight", "Dessus", "Dessous"],["lockdown", "Lockdown", "Dessus", "Dessous"],["garde-inversee", "Garde inversée", "Dessus", "Dessous"],["saddle", "Saddle (411)", "Attaque", "Défense"],["ashi-ext", "Ashi garami extérieur", "Attaque", "Défense"],["cross-ashi", "Cross ashi", "Attaque", "Défense"],["leg-drag", "Contrôle leg drag", "Dessus", "Dessous"],["hq", "Headquarters (HQ)", "Dessus", "Dessous"],["body-lock", "Body lock", "Dessus", "Dessous"],["montada-haute", "Montada haute", "Dessus", "Dessous"],["montada-technique", "Montada technique", "Dessus", "Dessous"],["montada-inversee", "Montada inversée", "Dessus", "Dessous"],["kesa-inverse", "Kesa gatame inversé", "Dessus", "Dessous"],["front-headlock", "Front headlock", "Attaque", "Défense"],["truck", "Truck", "Attaque", "Défense"],["clinch", "Clinch", "Debout"]];
 const MOVE_BANK = [
 ['Armlock','Soumission','both',['garde-fermee:1','montada:0','cote:0','genou-ventre:0','dos:0','araignee:1','montada-s:0'],'fin','juji gatame arm bar clé de bras'],
 ['Triangle','Soumission','both',['garde-fermee:1','garde-ouverte:1','araignee:1','lasso:1','montada:0','dos:0'],'fin','sankaku jime'],
@@ -419,11 +642,189 @@ const MOVE_BANK = [
 ['O soto gari','Projection','gi',['debout:0'],'cote:0','grand fauchage extérieur'],
 ['Ippon seoi nage','Projection','gi',['debout:0'],'cote:0',''],
 ['Ko uchi gari','Projection','gi',['debout:0'],'garde-fermee:0','petit fauchage intérieur'],
-['Sumi gaeshi','Projection','gi',['debout:0'],'montada:0','']];
+['Sumi gaeshi','Projection','gi',['debout:0'],'montada:0',''],
+["Étranglement au col depuis le dos", "Soumission", "gi", ["dos:0"], "fin", "collar choke col"],
+["Étranglement à la lapelle", "Soumission", "gi", ["dos:0", "tortue:0"], "fin", "lapel choke revers"],
+["Clock choke", "Soumission", "gi", ["tortue:0"], "fin", "étranglement horloge"],
+["Bread cutter", "Soumission", "gi", ["cote:0", "kesa:0"], "fin", ""],
+["Étranglement nord-sud", "Soumission", "both", ["nord-sud:0"], "fin", "north south choke"],
+["Von Flue choke", "Soumission", "both", ["cote:0"], "fin", "contre guillotine"],
+["Peruvian necktie", "Soumission", "both", ["front-headlock:0", "tortue:0"], "fin", "cravate péruvienne"],
+["Japanese necktie", "Soumission", "both", ["front-headlock:0", "tortue:0"], "fin", "cravate japonaise"],
+["Guillotine high elbow", "Soumission", "both", ["front-headlock:0", "debout:0", "garde-fermee:1"], "fin", "guillotine coude haut"],
+["Guillotine bras dedans", "Soumission", "both", ["front-headlock:0", "garde-fermee:1", "papillon:1"], "fin", "arm in guillotine"],
+["Triangle inversé", "Soumission", "both", ["cote:0", "tortue:0", "nord-sud:0"], "fin", "reverse triangle"],
+["Triangle de bras depuis la montada", "Soumission", "both", ["montada:0", "montada-haute:0"], "fin", "mounted arm triangle"],
+["Monoplata", "Soumission", "both", ["montada-s:0", "cote:0"], "fin", ""],
+["Baratoplata", "Soumission", "both", ["garde-fermee:1", "tortue:0"], "fin", ""],
+["Tarikoplata", "Soumission", "both", ["garde-fermee:1", "demi-garde:1"], "fin", ""],
+["Armlock inversé", "Soumission", "both", ["garde-fermee:1", "cote:0", "garde-haute:1"], "fin", "straight armbar"],
+["Armlock depuis le crucifix", "Soumission", "both", ["crucifix:0"], "fin", ""],
+["Armlock depuis la montada technique", "Soumission", "both", ["montada-technique:0", "montada-haute:0"], "fin", ""],
+["Étranglement depuis le crucifix", "Soumission", "gi", ["crucifix:0"], "fin", "crucifix choke"],
+["Mão de vaca", "Soumission", "both", ["montada:0", "cote:0", "garde-fermee:1"], "fin", "clé de poignet main de vache"],
+["Bicep slicer", "Soumission", "both", ["garde-fermee:1", "cote:0", "dos:0", "tortue:0"], "fin", "clé de biceps"],
+["Calf slicer", "Soumission", "both", ["tortue:0", "dos:0", "demi-garde:0", "truck:0"], "fin", "clé de mollet"],
+["Banana split", "Soumission", "nogi", ["tortue:0", "truck:0"], "fin", ""],
+["Twister", "Soumission", "nogi", ["truck:0", "tortue:0"], "fin", "torsion du cou"],
+["Electric chair", "Soumission", "nogi", ["lockdown:1", "demi-garde:1"], "fin", "chaise électrique"],
+["Estima lock", "Soumission", "both", ["garde-x:1", "slx:1", "ashi:0"], "fin", "clé de pied"],
+["Heel hook inversé", "Soumission", "nogi", ["saddle:0", "cinquante:0", "cross-ashi:0", "ashi:0"], "fin", "inside heel hook talon"],
+["Clé de cheville depuis l'ashi extérieur", "Soumission", "both", ["ashi-ext:0"], "fin", "ankle lock outside ashi"],
+["Kneebar depuis le saddle", "Soumission", "nogi", ["saddle:0"], "fin", "clé de genou"],
+["Kimura depuis le dos", "Soumission", "both", ["dos:0", "truck:0"], "fin", ""],
+["Kimura depuis la garde haute", "Soumission", "both", ["garde-haute:1", "rubber:1"], "fin", ""],
+["Omoplata depuis la rubber guard", "Soumission", "both", ["rubber:1"], "fin", "mission control"],
+["Gogoplata depuis la rubber guard", "Soumission", "both", ["rubber:1"], "fin", ""],
+["Triangle depuis la garde haute", "Soumission", "both", ["garde-haute:1", "rubber:1"], "fin", ""],
+["Armlock depuis la garde haute", "Soumission", "both", ["garde-haute:1"], "fin", ""],
+["Étranglement Ezekiel depuis le dos", "Soumission", "gi", ["dos:0"], "fin", "sode guruma"],
+["Choke de la tortue (seat belt)", "Soumission", "both", ["tortue:0"], "fin", "rear naked tortue"],
+["Darce depuis le front headlock", "Soumission", "both", ["front-headlock:0"], "fin", "brabo"],
+["Anaconda depuis le front headlock", "Soumission", "both", ["front-headlock:0"], "fin", ""],
+["Kimura depuis le nord-sud", "Soumission", "both", ["nord-sud:0"], "fin", ""],
+["Americana depuis la garde", "Soumission", "both", ["garde-fermee:1"], "fin", ""],
+["Armlock depuis le kesa", "Soumission", "both", ["kesa:0", "kesa-inverse:0"], "fin", ""],
+["Étranglement au revers depuis la montada", "Soumission", "gi", ["montada:0", "montada-haute:0"], "fin", "gola montada"],
+["Pressure choke (étouffement)", "Soumission", "both", ["cote:0", "montada:0"], "fin", "smother"],
+["Calf slicer depuis le truck", "Soumission", "nogi", ["truck:0"], "fin", ""],
+["Balayage cheville", "Balayage", "both", ["garde-ouverte:1", "garde-assise:1"], "cote:0", "ankle pick sweep"],
+["Balayage par-dessus la tête", "Balayage", "both", ["garde-fermee:1", "papillon:1"], "montada:0", "overhead sweep"],
+["Homer Simpson", "Balayage", "both", ["demi-garde-profonde:1"], "dos:0", ""],
+["Balayage faucille", "Balayage", "both", ["garde-ouverte:1", "garde-assise:1"], "cote:0", "sickle sweep"],
+["Balayage poussée du genou", "Balayage", "both", ["garde-assise:1", "garde-z:1"], "cote:0", "knee push sweep"],
+["Balayage garde Z", "Balayage", "both", ["garde-z:1"], "cote:0", "knee shield sweep"],
+["Balayage underhook", "Balayage", "both", ["demi-garde:1", "dogfight:1"], "demi-garde:0", "dogfight sweep"],
+["Balayage du lockdown", "Balayage", "both", ["lockdown:1"], "demi-garde:0", "plan b"],
+["Balayage demi-papillon", "Balayage", "both", ["demi-papillon:1"], "montada:0", "half butterfly sweep"],
+["Balayage single leg X", "Balayage", "both", ["slx:1"], "debout:0", "technical stand up sweep"],
+["Balayage 50/50", "Balayage", "both", ["cinquante:0"], "cote:0", ""],
+["Balayage tornado", "Balayage", "gi", ["araignee:1", "garde-fermee:1"], "montada:0", "tornado sweep"],
+["Balayage araignée-lasso", "Balayage", "gi", ["araignee-lasso:1"], "cote:0", ""],
+["Balayage worm", "Balayage", "gi", ["worm:1"], "cote:0", "worm guard sweep"],
+["Balayage lapel", "Balayage", "gi", ["lapel:1"], "cote:0", "lapel guard sweep"],
+["Balayage omoplata", "Balayage", "both", ["garde-fermee:1", "garde-ouverte:1"], "cote:0", "omoplata sweep"],
+["Balayage triangle", "Balayage", "both", ["garde-fermee:1"], "montada:0", "triangle sweep"],
+["Balayage kimura", "Balayage", "both", ["garde-fermee:1", "demi-garde:1"], "montada:0", "sit up sweep"],
+["Balayage pied sur la hanche", "Balayage", "both", ["garde-ouverte:1"], "cote:0", "push sweep"],
+["Balayage garde K", "Balayage", "both", ["garde-k:1"], "cote:0", ""],
+["Balayage garde inversée", "Balayage", "both", ["garde-inversee:1"], "cote:0", ""],
+["Balayage quart de garde", "Balayage", "both", ["quart-garde:1"], "demi-garde:0", "quarter guard sweep"],
+["Balayage de la garde X (déséquilibre arrière)", "Balayage", "both", ["garde-x:1"], "cote:0", "x guard back sweep"],
+["Balayage col-manche (tomoe)", "Balayage", "gi", ["collier-manche:1"], "montada:0", "collar sleeve overhead"],
+["Balayage DLR inversée", "Balayage", "both", ["dlr-inversee:1"], "cote:0", "reverse dlr sweep"],
+["Balayage du tibia", "Balayage", "both", ["tibia:1"], "cote:0", "shin to shin sweep"],
+["Balayage John Wayne", "Balayage", "both", ["demi-garde:1", "lockdown:1"], "cote:0", ""],
+["Balayage pendule depuis l'araignée", "Balayage", "gi", ["araignee:1"], "montada:0", "spider flower sweep"],
+["X-pass", "Passage de garde", "both", ["garde-ouverte:0", "dlr:0", "araignee:0"], "cote:0", ""],
+["Leg weave", "Passage de garde", "both", ["garde-ouverte:0", "demi-garde:0"], "cote:0", "tissage de jambes"],
+["Passage body lock", "Passage de garde", "both", ["body-lock:0", "papillon:0", "demi-garde:0"], "cote:0", "body lock pass"],
+["Passage depuis HQ", "Passage de garde", "both", ["hq:0"], "cote:0", "headquarters"],
+["Passage en pression demi-garde", "Passage de garde", "both", ["demi-garde:0"], "cote:0", "crossface underhook pressure pass"],
+["Passage en montada depuis la demi-garde", "Passage de garde", "both", ["demi-garde:0"], "montada:0", "tripod pass"],
+["Backstep", "Passage de garde", "both", ["dlr:0", "dlr-inversee:0", "cinquante:0"], "cote:0", ""],
+["Passage de la garde lasso", "Passage de garde", "gi", ["lasso:0", "araignee-lasso:0"], "cote:0", "lasso pass"],
+["Passage de la quart de garde", "Passage de garde", "both", ["quart-garde:0"], "cote:0", ""],
+["Finir le leg drag", "Passage de garde", "both", ["leg-drag:0"], "cote:0", ""],
+["Sortir du lockdown", "Passage de garde", "both", ["lockdown:0"], "demi-garde:0", "whizzer"],
+["Passage de la demi-garde profonde", "Passage de garde", "both", ["demi-garde-profonde:0"], "cote:0", "deep half pass"],
+["Passage de la garde papillon (sprawl)", "Passage de garde", "both", ["papillon:0", "demi-papillon:0"], "cote:0", "butterfly pass"],
+["Passage de la garde araignée", "Passage de garde", "gi", ["araignee:0"], "cote:0", "spider pass"],
+["Passage de la garde X", "Passage de garde", "both", ["garde-x:0", "slx:0"], "cote:0", "x guard pass"],
+["Passage de la garde worm", "Passage de garde", "gi", ["worm:0", "lapel:0"], "cote:0", ""],
+["Passage de la garde col-manche", "Passage de garde", "gi", ["collier-manche:0"], "cote:0", ""],
+["Passage de la garde Z (cross knee)", "Passage de garde", "both", ["garde-z:0", "quart-garde:0"], "cote:0", ""],
+["Passage de la garde K", "Passage de garde", "both", ["garde-k:0"], "cote:0", ""],
+["Passage du dogfight", "Passage de garde", "both", ["dogfight:0"], "cote:0", "whizzer"],
+["Passage à genoux (combat base)", "Passage de garde", "both", ["garde-ouverte:0", "garde-assise:0"], "cote:0", "combat base"],
+["Passage par-dessus les jambes (float)", "Passage de garde", "both", ["garde-ouverte:0", "garde-inversee:0"], "cote:0", "float pass"],
+["Passage depuis le leg drag vers le dos", "Passage de garde", "both", ["leg-drag:0"], "dos:0", ""],
+["Kiss of the dragon", "Prise de dos", "both", ["dlr-inversee:1"], "dos:0", ""],
+["Duck under", "Prise de dos", "both", ["debout:0", "clinch:0", "dogfight:1"], "dos:0", "esquive"],
+["Prise de dos depuis le front headlock", "Prise de dos", "both", ["front-headlock:0"], "dos:0", "go behind"],
+["Prise de dos depuis le truck", "Prise de dos", "both", ["truck:0"], "dos:0", ""],
+["Crab ride", "Prise de dos", "both", ["cinquante:0", "tortue:0"], "dos:0", ""],
+["Prise de dos quand il se retourne", "Prise de dos", "both", ["cote:0", "genou-ventre:0", "montada:0"], "dos:0", ""],
+["Prise de dos depuis l'octopus", "Prise de dos", "both", ["octopus:1"], "dos:0", ""],
+["Prise de dos depuis le crucifix", "Prise de dos", "both", ["crucifix:0"], "dos:0", ""],
+["Prise de dos depuis la garde X", "Prise de dos", "both", ["garde-x:1", "slx:1"], "dos:0", ""],
+["Prise de dos depuis la demi-garde", "Prise de dos", "both", ["demi-garde:1", "dogfight:1", "lockdown:1"], "dos:0", ""],
+["Prise de dos depuis le kimura trap", "Prise de dos", "both", ["cote:0", "tortue:0", "demi-garde:0"], "dos:0", "kimura trap"],
+["Se mettre en tortue", "Sortie", "both", ["cote:1", "genou-ventre:1"], "tortue:1", "turn to knees"],
+["Sortie du kesa gatame", "Sortie", "both", ["kesa:1", "kesa-inverse:1"], "demi-garde:1", "kesa escape"],
+["Sortie du nord-sud", "Sortie", "both", ["nord-sud:1"], "garde-ouverte:1", ""],
+["Sortie du crucifix", "Sortie", "both", ["crucifix:1"], "tortue:1", ""],
+["Sit out", "Sortie", "both", ["front-headlock:1", "tortue:1"], "debout:0", "sortie assise"],
+["Peterson roll", "Sortie", "both", ["tortue:1"], "cote:0", "roulade"],
+["Heel slip (sortie des clés de jambes)", "Sortie", "both", ["ashi:1", "saddle:1", "cinquante:1", "cross-ashi:1", "ashi-ext:1"], "debout:0", "leg lock escape"],
+["Sortie de la montada haute", "Sortie", "both", ["montada-haute:1", "montada-technique:1"], "demi-garde:1", ""],
+["Sortie de la montada S", "Sortie", "both", ["montada-s:1"], "garde-fermee:1", ""],
+["Sortie du truck", "Sortie", "both", ["truck:1"], "demi-garde:1", ""],
+["Sortie du body lock", "Sortie", "both", ["body-lock:1"], "papillon:1", ""],
+["Sortie du contrôle latéral en garde (frames)", "Sortie", "both", ["cote:1"], "garde-fermee:1", "frames crevette"],
+["Sortie de la montada (talon)", "Sortie", "both", ["montada:1"], "demi-garde:1", "heel drag"],
+["Sortie du genou sur le ventre", "Sortie", "both", ["genou-ventre:1"], "garde-ouverte:1", ""],
+["Défense de triangle (posture)", "Sortie", "both", ["garde-fermee:0", "garde-haute:0"], "garde-ouverte:0", "triangle defense"],
+["Défense de guillotine", "Sortie", "both", ["front-headlock:1", "garde-fermee:0"], "cote:0", "guillotine defense"],
+["Passage en montada technique", "Transition", "both", ["montada:0"], "montada-technique:0", "technical mount"],
+["Monter en montada haute", "Transition", "both", ["montada:0"], "montada-haute:0", "high mount"],
+["Passage en kesa inversé", "Transition", "both", ["cote:0"], "kesa-inverse:0", "reverse kesa"],
+["Passage en montada inversée", "Transition", "both", ["montada:0", "cote:0"], "montada-inversee:0", "reverse mount"],
+["Crucifix depuis le contrôle latéral", "Transition", "both", ["cote:0"], "crucifix:0", ""],
+["Entrée en truck", "Transition", "both", ["tortue:0", "dos:0"], "truck:0", ""],
+["Entrée en saddle", "Transition", "both", ["ashi:0", "cinquante:0", "slx:1"], "saddle:0", "honey hole inside sankaku"],
+["Entrée en ashi garami", "Transition", "both", ["slx:1", "garde-x:1", "garde-ouverte:1"], "ashi:0", "straight ashi"],
+["Entrée en ashi extérieur", "Transition", "both", ["slx:1", "garde-x:1"], "ashi-ext:0", "outside ashi"],
+["Entrée en cross ashi", "Transition", "both", ["ashi:0", "slx:1"], "cross-ashi:0", ""],
+["Entrée en 50/50", "Transition", "both", ["dlr:1", "slx:1", "garde-x:1"], "cinquante:0", ""],
+["Entrée en garde X", "Transition", "both", ["papillon:1", "garde-ouverte:1", "slx:1"], "garde-x:1", ""],
+["Entrée en single leg X", "Transition", "both", ["tibia:1", "garde-ouverte:1", "garde-x:1"], "slx:1", ""],
+["Entrée en De La Riva", "Transition", "both", ["garde-ouverte:1", "garde-assise:1"], "dlr:1", ""],
+["Entrée en DLR inversée", "Transition", "both", ["dlr:1"], "dlr-inversee:1", ""],
+["Entrée en garde araignée", "Transition", "gi", ["garde-ouverte:1", "garde-fermee:1"], "araignee:1", ""],
+["Entrée en garde lasso", "Transition", "gi", ["garde-ouverte:1", "araignee:1"], "lasso:1", ""],
+["Entrée en araignée-lasso", "Transition", "gi", ["araignee:1", "lasso:1"], "araignee-lasso:1", ""],
+["Entrée en garde worm", "Transition", "gi", ["dlr:1", "garde-ouverte:1"], "worm:1", ""],
+["Entrée en garde lapel", "Transition", "gi", ["garde-ouverte:1", "dlr:1"], "lapel:1", ""],
+["Entrée en col-manche", "Transition", "gi", ["garde-ouverte:1", "garde-assise:1"], "collier-manche:1", ""],
+["Entrée en demi-garde profonde", "Transition", "both", ["demi-garde:1"], "demi-garde-profonde:1", "deep half"],
+["Entrée en lockdown", "Transition", "both", ["demi-garde:1"], "lockdown:1", ""],
+["Prendre l'underhook (dogfight)", "Transition", "both", ["demi-garde:1", "garde-z:1"], "dogfight:1", "sous-crochet"],
+["Entrée en demi-papillon", "Transition", "both", ["demi-garde:1", "papillon:1"], "demi-papillon:1", "half butterfly"],
+["Entrée en quart de garde", "Transition", "both", ["demi-garde:1"], "quart-garde:1", "quarter guard"],
+["Garde haute (casser la posture)", "Transition", "both", ["garde-fermee:1"], "garde-haute:1", "high guard"],
+["Entrée en rubber guard", "Transition", "both", ["garde-haute:1", "garde-fermee:1"], "rubber:1", "mission control"],
+["Entrée en garde K", "Transition", "both", ["dlr:1", "garde-ouverte:1"], "garde-k:1", ""],
+["Inversion", "Transition", "both", ["garde-ouverte:1", "dlr:1"], "garde-inversee:1", "invert granby"],
+["Entrée en octopus", "Transition", "both", ["demi-garde:1", "cote:1"], "octopus:1", ""],
+["Tibia contre tibia", "Transition", "both", ["garde-ouverte:1", "garde-assise:1"], "tibia:1", "shin to shin"],
+["S'asseoir (garde assise)", "Transition", "both", ["garde-ouverte:1"], "garde-assise:1", "sit up"],
+["Prise du leg drag", "Transition", "both", ["garde-ouverte:0", "dlr:0", "araignee:0"], "leg-drag:0", ""],
+["Entrée en HQ", "Transition", "both", ["garde-ouverte:0", "demi-garde:0", "garde-z:0"], "hq:0", "headquarters"],
+["Entrée en body lock", "Transition", "both", ["garde-fermee:0", "papillon:0"], "body-lock:0", ""],
+["Snap down", "Transition", "both", ["debout:0", "tortue:0"], "front-headlock:0", "front headlock"],
+["Entrée en clinch", "Transition", "both", ["debout:0"], "clinch:0", "corps à corps"],
+["Tirer la garde en De La Riva", "Transition", "both", ["debout:0"], "dlr:1", "guard pull"],
+["Tirer la garde papillon", "Transition", "both", ["debout:0"], "papillon:1", "guard pull"],
+["Imanari roll", "Transition", "nogi", ["debout:0"], "ashi:0", ""],
+["O uchi gari", "Projection", "both", ["debout:0", "clinch:0"], "garde-fermee:0", "grand fauchage intérieur"],
+["Ko soto gari", "Projection", "both", ["debout:0", "clinch:0"], "cote:0", "petit fauchage extérieur"],
+["De ashi barai", "Projection", "gi", ["debout:0"], "cote:0", "balayage du pied avancé"],
+["Harai goshi", "Projection", "gi", ["debout:0", "clinch:0"], "cote:0", ""],
+["O goshi", "Projection", "both", ["clinch:0", "debout:0"], "kesa:0", "grande hanche"],
+["Uchi mata", "Projection", "both", ["debout:0", "clinch:0"], "cote:0", ""],
+["Tai otoshi", "Projection", "gi", ["debout:0"], "cote:0", ""],
+["Tomoe nage", "Projection", "gi", ["debout:0"], "montada:0", "sacrifice"],
+["Morote seoi nage", "Projection", "gi", ["debout:0"], "cote:0", ""],
+["Ankle pick", "Projection", "both", ["debout:0"], "cote:0", "saisie de cheville"],
+["Body lock takedown", "Projection", "both", ["clinch:0", "debout:0"], "cote:0", "ceinture arrière"],
+["High crotch", "Projection", "both", ["debout:0"], "cote:0", ""],
+["Fireman carry", "Projection", "both", ["debout:0"], "cote:0", "porté du pompier kata guruma"],
+["Snap down en tortue", "Projection", "both", ["debout:0"], "tortue:0", ""]];
 const GI = {both: tr('Gi et no-gi'), gi: 'Gi', nogi: 'No-gi'};
 const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 const bankPos = id => { const b = POS_BANK.find(x => x[0] === id); return b ? {id: b[0], nom: b[1], sides: b.slice(2)} : null; };
-const PX = id => P(id) || bankPos(id);
+const PX = id => P(id) || bankPos(id) || (sheet?.custom || []).find(p => p.id === id);
 const refLabel = r => { if (r === 'fin') return tr('Finition'); const p = PX(r.split(':')[0]); return p ? nm(p.nom) + (p.sides.length > 1 ? ' · ' + nm(p.sides[rs(r)] || p.sides[0]) : '') : '?'; };
 function ensurePos(r) { const id = String(r).split(':')[0]; if (r === 'fin' || P(id)) return; const b = bankPos(id); if (b) data.positions.push(b); }
 const giTag = m => (m.gi === 'gi' ? '<span class="gtag">Gi</span>' : m.gi === 'nogi' ? '<span class="gtag">No-gi</span>' : '') + (m.danger ? '<span class="gtag d">' + tr('Danger') + '</span>' : '');
@@ -463,9 +864,9 @@ const stIcon = st => st === 'want' ? '<svg viewBox="0 0 26 26" fill="none" strok
   : '<svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M13 3a10 10 0 0 1 0 20z" fill="currentColor"/></svg>';
 
 function hubSvg(p, s, mini) {
-  const C = '#f2ede3', D = '#1c1d20';
-  if (p.sides.length < 2) return `<svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="62" fill="${C}"/>${mini ? '' : `<text x="66" y="71" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="14" letter-spacing="2" fill="${D}">${esc(nm(p.sides[0]).toUpperCase().slice(0, 12))}</text>`}</svg>`;
-  const top = s === 0, lab = (t, y, on) => mini ? '' : `<text x="66" y="${y}" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="13" letter-spacing="2" fill="${on ? D : C}">${esc(nm(t).toUpperCase().slice(0, 11))}</text>`;
+  const C = '#f4efe6', D = '#111214';
+  if (p.sides.length < 2) return `<svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="62" fill="${C}"/>${mini ? '' : `<text x="66" y="71" text-anchor="middle" font-family="Barlow Condensed,Figtree,sans-serif" font-weight="700" font-size="14" letter-spacing="2" fill="${D}">${esc(nm(p.sides[0]).toUpperCase().slice(0, 12))}</text>`}</svg>`;
+  const top = s === 0, lab = (t, y, on) => mini ? '' : `<text x="66" y="${y}" text-anchor="middle" font-family="Barlow Condensed,Figtree,sans-serif" font-weight="700" font-size="13" letter-spacing="2" fill="${on ? D : C}">${esc(nm(t).toUpperCase().slice(0, 11))}</text>`;
   return `<svg viewBox="0 0 132 132"><path d="M4 66a62 62 0 0 1 124 0z" fill="${top ? C : D}"/><path d="M4 66a62 62 0 0 0 124 0z" fill="${top ? D : C}"/><circle cx="66" cy="66" r="62" fill="none" stroke="${C}" stroke-width="3"/>${lab(p.sides[0], 44, top)}${lab(p.sides[1], 98, !top)}</svg>`;
 }
 
@@ -546,12 +947,15 @@ function writeCache() { try { localStorage.setItem(mode === 'account' && curUid 
 
 /* Ajoute à base ce que extra contient en plus (sans les exemples de départ intacts). Renvoie [données, nb ajoutés]. */
 let DEFN = null;
+/* Contenu de départ des anciennes versions : jamais recopié dans un compte comme s'il s'agissait de tes données */
+const OLDN = normalize({positions: [['debout', 'Debout', ['Debout']], ['garde-fermee', 'Garde fermée'], ['garde-ouverte', 'Garde ouverte'], ['papillon', 'Garde papillon'], ['demi-garde', 'Demi-garde'], ['cote', 'Contrôle latéral'], ['genou-ventre', 'Genou sur le ventre'], ['montada', 'Montada'], ['dos', 'Contrôle du dos', ['Attaque', 'Défense']], ['tortue', 'Tortue', ['Attaque', 'Défense']]].map(([id, nom, sides]) => ({id, nom, sides: sides || ['Dessus', 'Dessous']})),
+  moves: [['m1', 'Balayage ciseaux', 'garde-fermee:1', 'montada:0', 'Balayage', 'learning', 'Exemple : remplace-le par ta version vue en cours.'], ['m2', 'Armlock', 'garde-fermee:1', 'fin', 'Soumission', 'learning'], ['m3', 'Kimura', 'garde-fermee:1', 'fin', 'Soumission', 'want'], ['m4', 'Upa (pont)', 'montada:1', 'garde-fermee:0', 'Sortie', 'learning'], ['m5', 'Toreando', 'garde-ouverte:0', 'cote:0', 'Passage de garde', 'want'], ['m6', 'Balayage papillon', 'papillon:1', 'montada:0', 'Balayage', 'learning'], ['m7', 'Arm drag', 'papillon:1', 'dos:0', 'Prise de dos', 'want'], ['m8', 'Étranglement arrière', 'dos:0', 'fin', 'Soumission', 'learning']].map(([id, nom, from, to, type, status, details]) => ({id, nom, from, to, type, status, details: details || '', video: ''}))});
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 function merge(base, extra) {
   DEFN = DEFN || fresh();
   const out = JSON.parse(JSON.stringify(base));
   const pids = new Set(out.positions.map(p => p.id)), mids = new Set(out.moves.map(m => m.id));
-  const isDefM = m => DEFN.moves.some(d => d.id === m.id && same(d, m)), isDefP = p => DEFN.positions.some(d => d.id === p.id && same(d, p));
+  const isDefM = m => [...DEFN.moves, ...OLDN.moves].some(d => d.id === m.id && same(d, m)), isDefP = p => [...DEFN.positions, ...OLDN.positions].some(d => d.id === p.id && same(d, p));
   const addPos = id => { if (pids.has(id)) return; const p = extra.positions.find(x => x.id === id); if (p) { out.positions.push(p); pids.add(id); } };
   let n = 0;
   for (const m of extra.moves) if (!mids.has(m.id) && !isDefM(m)) { [m.from, m.to].forEach(r => r !== 'fin' && addPos(r.split(':')[0])); out.moves.push(m); mids.add(m.id); n++; }
@@ -708,7 +1112,7 @@ function vPos() {
   ${outs.length ? `<div class="dia" id="dia"><svg class="wires" id="wires" aria-hidden="true"></svg>
     <div class="hubrow"><span></span><button class="hub" id="hub" data-act="flip" aria-label="${p.sides.length > 1 ? tr('Passer de l\'autre côté') : esc(nm(p.nom))}">${hubSvg(p, side)}</button><div class="fin">${fins.length ? `<button class="finb" id="finb" data-act="tofin"><i>${tr('finition')}</i><b>${pl(fins.length, 'soumission')}</b></button>` : ''}</div></div>
     ${ways.length ? `<div class="dests">${ways.map(dest).join('')}</div>` : ''}</div>
-  <div class="legend"><span><svg viewBox="0 0 44 6"><path d="M0 3h44" stroke="#8fb3e8" stroke-width="3"/></svg>${STATUS.learning}</span><span><svg viewBox="0 0 44 6"><path d="M0 3h44" stroke="#8fb3e8" stroke-width="3" stroke-dasharray="8 6"/></svg>${STATUS.want}</span><span><svg viewBox="0 0 44 6"><path d="M0 3h44" stroke="#f2ede3" stroke-width="3"/></svg>${STATUS.known}</span></div>`
+  <div class="legend"><span><svg viewBox="0 0 44 6"><path d="M0 3h44" stroke="${acc()}" stroke-width="3"/></svg>${STATUS.learning}</span><span><svg viewBox="0 0 44 6"><path d="M0 3h44" stroke="${acc()}" stroke-width="3" stroke-dasharray="8 6"/></svg>${STATUS.want}</span><span><svg viewBox="0 0 44 6"><path d="M0 3h44" stroke="#f2ede3" stroke-width="3"/></svg>${STATUS.known}</span></div>`
   : `<div class="empty" style="margin-top:24px">${tr('Aucune technique depuis ce côté')}${hidden ? tr(' avec ce filtre') : ''}.<br><button class="linkb" data-act="newmove">${tr('Ajouter une technique')}</button></div>`}
   ${sections(outs, 'out', 'sec')}
   ${inc.length ? `<section class="sec"><div class="sech"><h2 class="ser">${tr('Pour arriver ici')}</h2><span>${pl(inc.length, 'technique')}</span></div><div class="rule" style="background:var(--line)"></div>${inc.map(m => row(m, 'in')).join('')}</section>` : ''}
@@ -767,6 +1171,17 @@ function vSeq() {
 }
 
 const maxStripes = () => data.belt.color === 'noire' ? 6 : 4;
+const ACC = {blanche: '#d9b26a', bleue: '#5b8ff0', violette: '#a679e8', marron: '#c08a5c', noire: '#e0483a'};
+const acc = () => ACC[data.belt.color] || ACC.blanche;
+function applyTheme() {
+  const [col] = BELTS[data.belt.color], bar = data.belt.color === 'noire' ? '#c8371e' : '#0d0e10', n = data.belt.stripes;
+  let g = `${col} 0 62%, ${bar} 62%`, x = 64;
+  for (let i = 0; i < n; i++) { g += ` ${x}%, #f4efe6 ${x}% ${x + 4}%, ${bar} ${x + 4}%`; x += 6; }
+  g += ` 92%, ${col} 92%`;
+  const r = document.documentElement.style;
+  r.setProperty('--acc', acc()); r.setProperty('--belt', `linear-gradient(90deg, ${g})`);
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = '#111214';
+}
 function beltSvg() {
   const [col] = BELTS[data.belt.color], barCol = data.belt.color === 'noire' ? '#c8371e' : '#0d0e10';
   let st = ''; for (let i = 0; i < data.belt.stripes; i++) st += `<rect x="${538 - i * 20}" y="38" width="10" height="44" fill="#f2ede3"/>`;
@@ -813,7 +1228,7 @@ function authForm(inGate) {
   <button type="button" class="linkb" data-act="reset">${tr('Mot de passe oublié ?')}</button></form>`;
 }
 function vGate() {
-  return `<main class="gate"><div class="glang">${[['fr', 'FR'], ['pt', 'PT-BR']].map(([k, l]) => `<button class="chip sm" aria-pressed="${lang === k}" data-act="lang" data-id="${k}">${l}</button>`).join('')}</div><p class="eyebrow">${tr('Carnet de tatami')}</p><h1 class="ser">${tr('Plan de jeu BJJ')}</h1>
+  return `<main class="gate"><div class="gbelt">${beltSvg()}</div><div class="glang">${[['fr', 'FR'], ['pt', 'PT-BR']].map(([k, l]) => `<button class="chip sm" aria-pressed="${lang === k}" data-act="lang" data-id="${k}">${l}</button>`).join('')}</div><p class="eyebrow">${tr('Carnet de tatami')}</p><h1 class="ser">${tr('Plan de jeu BJJ')}</h1>
   <p class="hint" style="font-size:16px;margin:0">${tr('Connecte-toi pour retrouver ton jeu et ton carnet sur tous tes appareils.')}</p>
   ${authForm(true)}
   <div class="or">${tr('ou')}</div>
@@ -826,15 +1241,85 @@ function uniqMoves() {
   return [...data.moves].sort((a, b) => nm(a.nom).localeCompare(nm(b.nom), lang)).filter(m => { const k = m.nom.trim().toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
 }
 function bankResults(q, forDay) {
-  q = norm(q); if (!q) return '';
+  q = norm(q); if (!q) return forDay ? '' : suggest();
   const mine = uniqMoves().filter(m => norm(m.nom + ' ' + nm(m.nom)).includes(q)).slice(0, 5);
   const have = new Set(data.moves.flatMap(m => [norm(m.nom), norm(nm(m.nom))]));
-  const bank = MOVE_BANK.map((b, i) => [b, i]).filter(([b]) => !have.has(norm(b[0])) && !have.has(norm(nm(b[0]))) && norm(b[0] + ' ' + nm(b[0]) + ' ' + b[5]).includes(q)).slice(0, 6);
+  const bank = MOVE_BANK.map((b, i) => [b, i]).filter(([b]) => !have.has(norm(b[0])) && !have.has(norm(nm(b[0]))) && norm(b[0] + ' ' + nm(b[0]) + ' ' + b[5]).includes(q)).slice(0, 10);
   const item = (act, id, nom, sub) => `<button type="button" class="bitem" data-act="${act}" data-id="${id}"><b>${esc(nom)}</b><span>${esc(sub)}</span></button>`;
   const groupCount = m => data.moves.filter(x => x.id === m.id || (m.g && x.g === m.g)).length;
   return (mine.length ? '<p class="bh">' + tr('Dans mon jeu') + '</p>' + mine.map(m => item(forDay ? 'dpick' : 'pickmine', esc(m.id), nm(m.nom), nm(m.type) + ' · ' + pl(groupCount(m), 'position'))).join('') : '')
     + (bank.length ? '<p class="bh">' + tr('Banque de techniques') + '</p>' + bank.map(([b, i]) => item(forDay ? 'dpickb' : 'pickbank', i, nm(b[0]), nm(b[1]) + ' · ' + GI[b[2]])).join('') : '')
     + (!mine.length && !bank.length ? `<p class="hint" style="margin:8px 0">${tr('Pas encore dans la base.')} ${forDay ? tr('Touche Ajouter pour la noter quand même.') : `<button type="button" class="linkb" data-act="pickname">${esc(tr('Créer « {q} »', {q}))}</button>`}</p>` : '');
+}
+function pickBank(i) {
+  const bk = MOVE_BANK[i]; if (!bk) return;
+  let cur = $('#ffrom')?.value || sheet.from; if (cur === '__new') cur = sheet.sel?.from || sheet.from;
+  sheet.pre = {nom: bk[0], type: bk[1], gi: bk[2], to: bk[4]};
+  sheet.join = null; sheet.picked = nm(bk[0]) + ' (' + tr('Banque de techniques').toLowerCase() + ')'; sheet.q = ''; sheet.from = cur;
+  sheet.extra = [...new Set([...(sheet.extra || []), ...[...bk[3], bk[4]].filter(r => r !== 'fin').map(r => r.split(':')[0]).filter(pid2 => !P(pid2))])];
+  sheet.uses = new Set(bk[3].filter(r => r !== cur && P(r.split(':')[0])));
+  render();
+}
+/* « + Nouvelle position… » dans Départ / Arrivée */
+function npOpen(which) {
+  npClose(false);
+  const sel = $(which === 'from' ? '#ffrom' : '#fto'); if (!sel) return;
+  const taken = new Set([...data.positions.map(p => p.id), ...(sheet.extra || []), ...(sheet.custom || []).map(p => p.id)]);
+  const list = POS_BANK.filter(b => !taken.has(b[0]) && !data.positions.some(p => norm(p.nom) === norm(b[1]))).sort((a, b) => nm(a[1]).localeCompare(nm(b[1]), lang));
+  const box = document.createElement('div'); box.className = 'bank'; box.id = 'npbox'; box.dataset.for = which;
+  box.innerHTML = `<p class="fl" style="margin-top:10px">${tr('Nouvelle position')}</p>
+  <label class="f">${tr('Choisir dans la banque')}<select id="npsel"><option value="">—</option>${list.map(b => `<option value="${esc(b[0])}">${esc(nm(b[1]))}</option>`).join('')}<option value="__custom">${tr('Position personnalisée…')}</option></select></label>
+  <div id="npcustom" hidden><label class="f">${tr('Nom')}<input id="npnom" autocomplete="off" placeholder="${tr('ex. Garde Worm')}"></label>
+  <label class="f">${tr('Premier côté')}<input id="nps0" value="${esc(nm('Dessus'))}"></label>
+  <label class="f">${tr('Deuxième côté')} <span class="hint">${tr('(vide si la position n\'a qu\'un côté)')}</span><input id="nps1" value="${esc(nm('Dessous'))}"></label></div>
+  <label class="f">${tr('Côté')}<select id="npside"></select></label>
+  <div class="acts"><button type="button" class="btn" data-act="npok">${tr('Ajouter')}</button><button type="button" class="btn ghost" data-act="npcancel">${tr('Annuler')}</button></div>`;
+  sel.closest('label').after(box);
+  npSides(); $('#npsel').focus();
+}
+function npSides() {
+  const v = $('#npsel')?.value, side = $('#npside'); if (!side) return;
+  $('#npcustom').hidden = v !== '__custom';
+  const sides = v === '__custom' ? [$('#nps0').value.trim(), $('#nps1').value.trim()].filter(Boolean) : v ? bankPos(v).sides.map(nm) : [];
+  const keep = side.value;
+  side.innerHTML = sides.map((s, i) => `<option value="${i}">${esc(s)}</option>`).join('');
+  side.closest('label').hidden = sides.length < 2;
+  if (keep && +keep < sides.length) side.value = keep;
+}
+function npClose(revert) {
+  const box = $('#npbox'); if (!box) return;
+  const which = box.dataset.for; box.remove();
+  if (revert && sheet?.sel) { const sel = $(which === 'from' ? '#ffrom' : '#fto'); if (sel && sel.value === '__new') sel.value = sheet.sel[which]; }
+}
+function npAdd() {
+  const box = $('#npbox'); if (!box) return;
+  const which = box.dataset.for, v = $('#npsel').value;
+  let pos;
+  if (v === '__custom') {
+    const nom = $('#npnom').value.trim(), s0 = $('#nps0').value.trim(), s1 = $('#nps1').value.trim();
+    if (!nom || !s0) { toast(tr('Indique le nom et le premier côté.')); return; }
+    if ([...data.positions, ...(sheet.custom || [])].some(x => norm(x.nom) === norm(nom) || norm(nm(x.nom)) === norm(nom))) { toast(tr('Cette position existe déjà.')); return; }
+    pos = {id: uid('p'), nom, sides: s1 ? [s0, s1] : [s0]};
+    sheet.custom = [...(sheet.custom || []), pos];
+  } else if (v) { pos = bankPos(v); sheet.extra = [...(sheet.extra || []), v]; }
+  else { toast(tr('Choisis une position.')); return; }
+  const side = Math.min(+($('#npside').value || 0), pos.sides.length - 1);
+  for (const id of ['#ffrom', '#fto']) {
+    const sel = $(id), nw = sel.querySelector('option[value="__new"]');
+    pos.sides.forEach((_, i) => { const o = document.createElement('option'); o.value = pos.id + ':' + i; o.textContent = refLabel(o.value) + tr(' (nouvelle)'); sel.insertBefore(o, nw); });
+  }
+  const sel = $(which === 'from' ? '#ffrom' : '#fto'); sel.value = pos.id + ':' + side;
+  sheet.sel[which] = sel.value;
+  box.remove(); usesBox();
+  if (which === 'from') { const fr = $('#fres'); if (fr && !sheet.q) fr.innerHTML = bankResults(''); }
+  toast(tr('Position ajoutée.'));
+}
+function suggest() {
+  let from = $('#ffrom')?.value || sheet?.from; if (from === '__new') from = sheet?.sel?.from; if (!from) return '';
+  const here = data.moves.filter(m => m.from === from).flatMap(m => [norm(m.nom), norm(nm(m.nom))]);
+  const list = MOVE_BANK.map((b, i) => [b, i]).filter(([b]) => b[3].includes(from) && !here.includes(norm(b[0])) && !here.includes(norm(nm(b[0]))));
+  if (!list.length) return '';
+  return `<label class="f" style="margin-top:6px">${tr('Possibles depuis {p}', {p: esc(refLabel(from))})}<select id="fsug"><option value="">${tr('Choisir parmi {n}…', {n: pl(list.length, 'technique')})}</option>${TYPES.map(t => { const g = list.filter(([b]) => b[1] === t[0]); return g.length ? `<optgroup label="${esc(t[1])}">${g.map(([b, i]) => `<option value="${i}">${esc(nm(b[0]))}${b[2] !== 'both' ? ' (' + GI[b[2]] + ')' : ''}</option>`).join('')}</optgroup>` : ''; }).join('')}</select></label>`;
 }
 function posResults() {
   const box = $('#pres'); if (!box) return;
@@ -847,7 +1332,7 @@ function usesBox() {
   const box = $('#fuses'); if (!box || !sheet) return;
   const from = $('#fm [name=from]')?.value;
   sheet.uses.delete(from);
-  const ids = [...data.positions.map(p => p.id), ...(sheet.extra || []).filter(id => !P(id))];
+  const ids = [...data.positions.map(p => p.id), ...(sheet.extra || []).filter(id => !P(id)), ...(sheet.custom || []).map(p => p.id)];
   box.innerHTML = ids.map(id => { const p = PX(id); return `<div class="urow"><span>${esc(nm(p.nom))}${P(id) ? '' : ' <i class="hint">' + tr('· nouvelle') + '</i>'}</span><div class="uch">${p.sides.map((l, i) => { const r = id + ':' + i;
     return r === from ? `<span class="chip sm cur">${esc(nm(l))}${tr(' · ici')}</span>` : `<button type="button" class="chip sm" aria-pressed="${sheet.uses.has(r)}" data-act="use" data-id="${esc(r)}">${esc(nm(l))}</button>`; }).join('')}</div></div>`; }).join('');
   const c = $('#fusesc'); if (c) c.textContent = sheet.uses.size ? '· ' + sheet.uses.size + tr(sheet.uses.size > 1 ? ' autres positions' : ' autre position') : '';
@@ -904,14 +1389,14 @@ function vSheet() {
     const val = k => { const v = m ? m[k] : (pre[k] || ''); return k === 'nom' || k === 'details' ? nm(v) : v; };
     const from = m ? m.from : sheet.from || allRefs()[0], to = m ? m.to : pre.to || 'fin', type = m ? m.type : pre.type || 'Soumission', st = m ? m.status : 'learning', gi = m ? m.gi : pre.gi || 'both';
     if (!sheet.uses) sheet.uses = new Set(m && m.g ? data.moves.filter(x => x.g === m.g && x.id !== m.id).map(x => x.from) : []);
-    const extraRefs = (sheet.extra || []).filter(id => !P(id)).flatMap(id => bankPos(id).sides.map((_, i) => id + ':' + i));
-    const ropts = (sel, fin) => (fin ? `<option value="fin"${sel === 'fin' ? ' selected' : ''}>${tr('Finition (soumission)')}</option>` : '') + [...allRefs(), ...extraRefs].map(r => `<option value="${esc(r)}"${r === sel ? ' selected' : ''}>${esc(refLabel(r))}${P(r.split(':')[0]) ? '' : tr(' (nouvelle)')}</option>`).join('');
+    const extraRefs = [...(sheet.extra || []).filter(id => !P(id)).map(bankPos), ...(sheet.custom || [])].filter(Boolean).flatMap(p => p.sides.map((_, i) => p.id + ':' + i));
+    const ropts = (sel, fin) => (fin ? `<option value="fin"${sel === 'fin' ? ' selected' : ''}>${tr('Finition (soumission)')}</option>` : '') + [...allRefs(), ...extraRefs].map(r => `<option value="${esc(r)}"${r === sel ? ' selected' : ''}>${esc(refLabel(r))}${P(r.split(':')[0]) ? '' : tr(' (nouvelle)')}</option>`).join('') + `<option value="__new">${tr('+ Nouvelle position…')}</option>`;
     const seen = m ? Object.keys(data.journal).filter(k => data.journal[k].techs.some(t => t.id === m.id)).sort().reverse() : [];
     const vid = (m && /^https:\/\//.test(m.video) ? `<a class="linkb" href="${esc(m.video)}" target="_blank" rel="noopener">${tr('Ouvrir la vidéo')}</a>` : '')
       + (seen.length ? `<p class="hint" style="margin-top:12px">${tr('Vue au dojo : ')}${seen.slice(0, 6).map(fmtDay).join(', ')}${seen.length > 6 ? tr(seen.length > 7 ? ' et {n} autres' : ' et {n} autre', {n: seen.length - 6}) : ''}</p>` : '');
     const radio = (name, opts, cur) => `<div class="radio">${opts.map(([k, l, ic]) => `<label><input type="radio" name="${name}" value="${k}"${k === cur ? ' checked' : ''}><span>${ic || ''}${l}</span></label>`).join('')}</div>`;
     body = `<h2 class="ser" id="sh-t">${tr(m ? 'Technique' : 'Nouvelle technique')}</h2><form id="fm">
-    ${m ? '' : `<div class="bank"><label class="f">${tr('Chercher un mouvement')}<input id="fsearch" type="search" value="${esc(sheet.q || '')}" placeholder="${tr('ex. armlock, triangle, toreando…')}" autocomplete="off"></label><div id="fres" class="bres"></div>${sheet.picked ? `<p class="picked">${tr('Basée sur : ')}<b>${esc(sheet.picked)}</b></p>` : '<p class="hint">' + tr('Cherche d\'abord dans tes techniques et la banque. Sinon, remplis la fiche pour la créer.') + '</p>'}</div>`}
+    ${m ? '' : `<div class="bank"><label class="f">${tr('Chercher un mouvement')}<input id="fsearch" type="search" value="${esc(sheet.q || '')}" placeholder="${tr('ex. armlock, triangle, toreando…')}" autocomplete="off"></label><div id="fres" class="bres"></div>${sheet.picked ? `<p class="picked">${tr('Basée sur : ')}<b>${esc(sheet.picked)}</b></p>` : '<p class="hint">' + tr('Choisis une suggestion ou cherche dans la banque. Sinon, remplis la fiche pour la créer.') + '</p>'}</div>`}
     <label class="f">${tr('Nom')}<input name="nom" required value="${esc(val('nom'))}" placeholder="${tr('ex. Raspagem borboleta')}" autocomplete="off"></label>
     <label class="f">${tr('Départ')}<select name="from" id="ffrom">${ropts(from, false)}</select></label>
     <label class="f">${tr('Type')}<select name="type" id="ftype">${TYPES.map(t => `<option value="${esc(t[0])}"${t[0] === type ? ' selected' : ''}>${esc(nm(t[0]))}</option>`).join('')}</select></label>
@@ -962,7 +1447,7 @@ function drawWires() {
   const dia = $('#dia'), svg = $('#wires'), hub = $('#hub'); if (!dia || !svg || !hub) return;
   const D = dia.getBoundingClientRect(), H = hub.getBoundingClientRect();
   const cx = H.left + H.width / 2 - D.left, cy = H.top + H.height / 2 - D.top, R = H.width / 2;
-  const col = {learning: '#8fb3e8', want: '#8fb3e8', known: '#f2ede3'};
+  const col = {learning: acc(), want: acc(), known: '#f4efe6'};
   let out = `<defs>${Object.entries(col).map(([k, c]) => `<marker id="mk-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l8 4-8 4" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>`).join('')}</defs>`;
   for (const el of dia.querySelectorAll('.dest')) {
     const m = data.moves.find(x => x.id === el.dataset.w); if (!m) continue;
@@ -972,7 +1457,7 @@ function drawWires() {
     out += `<path d="M${sx.toFixed(1)} ${sy.toFixed(1)}C${(sx + Math.cos(a) * 30).toFixed(1)} ${(sy + Math.sin(a) * 30).toFixed(1)} ${tx.toFixed(1)} ${(ty - 36).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}" fill="none" stroke="${col[m.status]}" stroke-width="2.6"${m.status === 'want' ? ' stroke-dasharray="9 7"' : ''} marker-end="url(#mk-${m.status})"/>`;
   }
   const f = $('#finb');
-  if (f) { const F = f.getBoundingClientRect(); const fy = F.top + F.height / 2 - D.top; out += `<path d="M${(cx + R + 4).toFixed(1)} ${cy.toFixed(1)}Q${(cx + R + 14).toFixed(1)} ${fy.toFixed(1)} ${(F.left - D.left - 4).toFixed(1)} ${fy.toFixed(1)}" fill="none" stroke="#8fb3e8" stroke-width="2.6" marker-end="url(#mk-learning)"/>`; }
+  if (f) { const F = f.getBoundingClientRect(); const fy = F.top + F.height / 2 - D.top; out += `<path d="M${(cx + R + 4).toFixed(1)} ${cy.toFixed(1)}Q${(cx + R + 14).toFixed(1)} ${fy.toFixed(1)} ${(F.left - D.left - 4).toFixed(1)} ${fy.toFixed(1)}" fill="none" stroke="${acc()}" stroke-width="2.6" marker-end="url(#mk-learning)"/>`; }
   svg.setAttribute('viewBox', `0 0 ${D.width} ${D.height}`);
   svg.innerHTML = out;
 }
@@ -981,6 +1466,7 @@ function drawWires() {
 const tabs = [['positions', tr('Positions'), IC.positions], ['moves', tr('Techniques'), IC.moves], ['dojo', tr('Dojo'), IC.dojo], ['seq', tr('Séquences'), IC.seq], ['belt', tr('Ceinture'), IC.belt]];
 function render() {
   const toastHtml = `<div class="toast${Date.now() < toastUntil ? ' on' : ''}" id="toast" role="status">${Date.now() < toastUntil ? esc(toastMsg) : ''}</div>`;
+  applyTheme();
   if (gate) {
     if (wireObs) { wireObs.disconnect(); wireObs = null; }
     $('#app').innerHTML = vGate() + toastHtml; return;
@@ -990,7 +1476,7 @@ function render() {
   const main = view === 'pos' ? vPos() : view === 'moves' ? vMoves() : view === 'seq' ? vSeq() : view === 'dojo' ? vDojo() : view === 'belt' ? vBelt() : vHome();
   $('#app').innerHTML = main + `<nav class="tabbar" aria-label="${tr('Navigation')}">${tabs.map(([h, l, ic]) => `<button data-act="nav" data-id="${h}"${h === cur ? ' aria-current="page"' : ''}>${ic}<span>${l}</span></button>`).join('')}</nav>` + (sheet ? vSheet() : '') + toastHtml;
   if (sheet?.kind === 'day') dayTechs();
-  if (sheet?.kind === 'move') { usesBox(); const fr = $('#fres'); if (fr) fr.innerHTML = bankResults(sheet.q || ''); }
+  if (sheet?.kind === 'move') { sheet.sel = {from: $('#ffrom')?.value, to: $('#fto')?.value}; usesBox(); const fr = $('#fres'); if (fr) fr.innerHTML = bankResults(sheet.q || ''); }
   if (sheet?.kind === 'pos' && !sheet.id) posResults();
   if (wireObs) { wireObs.disconnect(); wireObs = null; }
   if ($('#dia')) { wireObs = new ResizeObserver(drawWires); wireObs.observe($('#dia')); drawWires(); }
@@ -1069,15 +1555,9 @@ app.addEventListener('click', async e => {
     sheet.uses = new Set(data.moves.filter(x => x.id === src.id || (src.g && x.g === src.g)).map(x => x.from).filter(r => r !== cur));
     render();
   }
-  else if (a === 'pickbank') {
-    const bk = MOVE_BANK[+id]; if (!bk) return;
-    const cur = $('#ffrom')?.value || sheet.from;
-    sheet.pre = {nom: bk[0], type: bk[1], gi: bk[2], to: bk[4]};
-    sheet.join = null; sheet.picked = nm(bk[0]) + ' (' + tr('Banque de techniques').toLowerCase() + ')'; sheet.q = ''; sheet.from = cur;
-    sheet.extra = [...new Set([...bk[3], bk[4]].filter(r => r !== 'fin').map(r => r.split(':')[0]).filter(pid2 => !P(pid2)))];
-    sheet.uses = new Set(bk[3].filter(r => r !== cur));
-    render();
-  }
+  else if (a === 'pickbank') pickBank(+id);
+  else if (a === 'npok') npAdd();
+  else if (a === 'npcancel') npClose(true);
   else if (a === 'pickname') { const n = $('#fm [name=nom]'); n.value = $('#fsearch').value.trim(); $('#fres').innerHTML = ''; n.focus(); }
   else if (a === 'addbankpos') { ensurePos(id + ':0'); save(); sheet = null; nav(posHash(id + ':' + (P(id).sides.length > 1 ? 1 : 0))); toast(tr('Position ajoutée.')); }
   else if (a === 'dpick') { const m = data.moves.find(x => x.id === id); if (m && !sheet.techs.some(t => t.id === m.id)) sheet.techs.push({id: m.id, nom: m.nom}); $('#dfree').value = ''; $('#dres').innerHTML = ''; dayTechs(); }
@@ -1110,11 +1590,20 @@ app.addEventListener('input', e => {
   else if (e.target.id === 'fsearch') { sheet.q = e.target.value; $('#fres').innerHTML = bankResults(sheet.q); }
   else if (e.target.id === 'dfree') $('#dres').innerHTML = bankResults(e.target.value, true);
   else if (e.target.id === 'psearch') posResults();
+  else if (e.target.id === 'nps0' || e.target.id === 'nps1') npSides();
 });
 app.addEventListener('change', e => {
   if (e.target.id === 'seqs') { seqStart = e.target.value; render(); }
-  else if (e.target.id === 'ffrom') usesBox();
-  else if (e.target.id === 'ftype' && e.target.value === 'Soumission') $('#fto').value = 'fin';
+  else if (e.target.id === 'ffrom' || e.target.id === 'fto') {
+    const which = e.target.id === 'ffrom' ? 'from' : 'to';
+    if (e.target.value === '__new') { npOpen(which); return; }
+    if ($('#npbox')?.dataset.for === which) npClose(false);
+    sheet.sel[which] = e.target.value;
+    if (which === 'from') { usesBox(); const fr = $('#fres'); if (fr && !sheet.q) fr.innerHTML = bankResults(''); }
+  }
+  else if (e.target.id === 'fsug' && e.target.value !== '') pickBank(+e.target.value);
+  else if (e.target.id === 'npsel') { npSides(); if (e.target.value === '__custom') $('#npnom')?.focus(); }
+  else if (e.target.id === 'ftype' && e.target.value === 'Soumission') { $('#fto').value = 'fin'; sheet.sel.to = 'fin'; npClose(false); }
 });
 app.addEventListener('submit', e => {
   e.preventDefault();
@@ -1123,10 +1612,12 @@ app.addEventListener('submit', e => {
   if (e.target.id === 'fm') {
     const nv = {nom: v('nom'), from: v('from'), to: v('to'), type: v('type'), gi: v('gi') || 'both', status: v('status') || 'learning', details: v('details'), tips: v('tips'), danger: v('danger'), video: v('video')};
     if (!nv.nom) return;
+    if (nv.from === '__new' || nv.to === '__new') { toast(tr('Choisis la nouvelle position ou annule.')); return; }
     if (nv.to === nv.from) { toast(tr('L\'arrivée doit être différente du départ.')); return; }
     let m = sheet.id && data.moves.find(x => x.id === sheet.id);
     const g0 = m?.g || sheet.join || '';
     if (data.moves.some(x => x !== m && x.from === nv.from && (norm(x.nom) === norm(nv.nom) || norm(tn(x.nom)) === norm(nv.nom)))) { toast(tr('{m} existe déjà depuis {p}.', {m: nv.nom, p: refLabel(nv.from)})); return; }
+    for (const c of sheet.custom || []) if (!P(c.id) && [nv.from, nv.to, ...sheet.uses].some(r => String(r).split(':')[0] === c.id)) data.positions.push(c);
     ensurePos(nv.from); ensurePos(nv.to);
     const shared = {nom: nv.nom, type: nv.type, gi: nv.gi, details: nv.details, tips: nv.tips, danger: nv.danger, video: nv.video};
     const uses = [...sheet.uses].filter(r => r !== nv.from);
@@ -1172,7 +1663,8 @@ app.addEventListener('submit', e => {
     }
   }
 });
-addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'dfree') { e.preventDefault(); addFree(); return; } if (e.key === 'Enter' && (e.target.id === 'fsearch' || e.target.id === 'psearch')) { e.preventDefault(); return; } if (e.key === 'Escape' && sheet) { sheet = null; render(); } });
+addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'dfree') { e.preventDefault(); addFree(); return; } if (e.key === 'Enter' && (e.target.id === 'fsearch' || e.target.id === 'psearch')) { e.preventDefault(); return; }
+  if (e.key === 'Enter' && ['npnom', 'nps0', 'nps1'].includes(e.target.id)) { e.preventDefault(); npAdd(); return; } if (e.key === 'Escape' && sheet) { sheet = null; render(); } });
 
 data = normalize(data);
 if (mode === 'account') curUid = lsGet('bjj-uid');
